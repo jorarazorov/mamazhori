@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SNEAKHUB — Explore Catalog</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,900;1,900&family=Barlow+Condensed:ital,wght@1,900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-white text-black font-barlow selection:bg-[#FF2B2B] selection:text-white">
+
+  <!-- Nav Bar -->
+  <nav class="sticky top-0 bg-white border-b border-[#E5E5E5] h-16 z-50 px-4 md:px-8 flex items-center justify-between">
+    <!-- Left Logo -->
+    <a href="index.html" class="font-condensed-italic text-[28px] tracking-[-1px] text-[#111111] hover:text-[#FF2B2B] transition-colors">
+      SNEAKHUB
+    </a>
+
+    <!-- Center Links (Desktop) -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="index.html" class="text-[13px] tracking-[1.5px] font-semibold text-[#111111] hover:text-[#FF2B2B] uppercase transition-colors">Home</a>
+      <a href="catalog.html" class="text-[13px] tracking-[1.5px] font-semibold text-[#FF2B2B] hover:text-[#FF2B2B] uppercase transition-colors border-b border-[#FF2B2B]">Catalog</a>
+      <a href="about.html" class="text-[13px] tracking-[1.5px] font-semibold text-[#111111] hover:text-[#FF2B2B] uppercase transition-colors">About Us</a>
+    </div>
+
+    <!-- Right Icons -->
+    <div class="flex items-center gap-4">
+      <a href="catalog.html?wishlist=1" class="text-[#111111] hover:text-[#FF2B2B] transition-colors relative" title="Wishlist">
+        <i data-lucide="heart" class="w-5 h-5"></i>
+      </a>
+      <a href="cart.html" class="text-[#111111] hover:text-[#FF2B2B] transition-colors relative" title="Cart">
+        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+        <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-[#FF2B2B] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center hidden">0</span>
+      </a>
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-toggle" class="md:hidden text-[#111111] hover:text-[#FF2B2B] focus:outline-none">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobile-menu-overlay" class="fixed inset-0 bg-white z-40 flex flex-col items-center justify-center translate-x-full transition-transform duration-300">
+    <button id="mobile-menu-close" class="absolute top-5 right-5 text-[#111111] hover:text-[#FF2B2B]">
+      <i data-lucide="x" class="w-8 h-8"></i>
+    </button>
+    <div class="flex flex-col items-center gap-8 text-2xl font-bold uppercase tracking-widest">
+      <a href="index.html" class="hover:text-[#FF2B2B] transition-colors">Home</a>
+      <a href="catalog.html" class="hover:text-[#FF2B2B] transition-colors">Catalog</a>
+      <a href="about.html" class="hover:text-[#FF2B2B] transition-colors">About Us</a>
+    </div>
+  </div>
+
+  <!-- Breadcrumb and Layout Header -->
+  <section class="border-b border-[#E5E5E5] bg-[#F5F5F5] py-4 px-6 md:px-16 lg:px-24">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs font-semibold uppercase tracking-wider">
+      <div class="flex items-center gap-2 text-[#767676]">
+        <a href="index.html" class="hover:text-black">Home</a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        <span class="text-black">Catalog</span>
+      </div>
+      <div class="text-[#767676]">
+        FREE SHIPPING OVER $100 & 30-DAY RETURNS
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Main Layout -->
+  <main class="max-w-7xl mx-auto px-6 md:px-16 lg:px-24 py-12 flex flex-col lg:flex-row gap-10">
+
+    <!-- Left Filter Sidebar (Desktop) -->
+    <aside class="hidden lg:block w-[260px] shrink-0 sticky top-24 self-start max-h-[calc(100vh-120px)] overflow-y-auto pr-4 select-none">
+      <div class="flex items-center justify-between border-b-2 border-[#111111] pb-3 mb-6">
+        <span class="font-extrabold text-lg uppercase tracking-wider flex items-center gap-2"><i data-lucide="sliders" class="w-4 h-4 text-[#FF2B2B]"></i> Filters</span>
+        <button onclick="clearAllFilters()" class="text-xs font-bold text-[#FF2B2B] hover:text-[#111111] uppercase tracking-wider cursor-pointer">Clear All</button>
+      </div>
+
+      <!-- Search Field -->
+      <div class="mb-6">
+        <h3 class="font-bold text-xs uppercase tracking-widest mb-2.5">Search</h3>
+        <div class="relative">
+          <input type="text" id="filter-search" placeholder="Type name, brand..." class="w-full border border-[#E5E5E5] rounded-[4px] py-2.5 px-3 pr-8 text-sm focus:outline-none focus:border-black font-medium">
+          <i data-lucide="search" class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-[#767676]"></i>
+        </div>
+      </div>
+
+      <!-- Brand Checkboxes -->
+      <div class="mb-6 border-b border-[#E5E5E5] pb-5">
+        <h3 class="font-bold text-xs uppercase tracking-widest mb-3">Brand</h3>
+        <div class="flex flex-col gap-2 max-h-48 overflow-y-auto pr-2" id="brand-filters-container">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Category Checkboxes -->
+      <div class="mb-6 border-b border-[#E5E5E5] pb-5">
+        <h3 class="font-bold text-xs uppercase tracking-widest mb-3">Category</h3>
+        <div class="flex flex-col gap-2" id="category-filters-container">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Dual Range Price Slider -->
+      <div class="mb-6 border-b border-[#E5E5E5] pb-5">
+        <h3 class="font-bold text-xs uppercase tracking-widest mb-1.5">Price Range</h3>
+        <div class="flex justify-between items-center text-sm font-bold mb-3">
+          <span id="price-range-label" class="text-[#FF2B2B] font-extrabold">$0 — $250</span>
+        </div>
+        <div class="range-slider-container">
+          <div class="slider-track" id="slider-track-desktop"></div>
+          <input type="range" id="price-min" min="0" max="250" value="0" oninput="slidePriceMin()">
+          <input type="range" id="price-max" min="0" max="250" value="250" oninput="slidePriceMax()">
+        </div>
+      </div>
+
+      <!-- Sizing Buttons Grid -->
+      <div class="mb-6 border-b border-[#E5E5E5] pb-5">
+        <h3 class="font-bold text-xs uppercase tracking-widest mb-3">Size</h3>
+        <div class="grid grid-cols-5 gap-1.5" id="size-filters-container">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Color Dot Filters -->
+      <div class="mb-6 border-b border-[#E5E5E5] pb-5">
+        <h3 class="font-bold text-xs uppercase tracking-widest mb-3">Color</h3>
+        <div class="flex flex-wrap gap-2.5" id="color-filters-container">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Ratings Selection -->
+      <div class="mb-6">
+        <h3 class="font-bold text-xs uppercase tracking-widest mb-3">Minimum Rating</h3>
+        <div class="flex flex-col gap-2 text-sm font-semibold text-[#111111]" id="rating-filters-container">
+          <label class="flex items-center gap-2.5 cursor-pointer">
+            <input type="radio" name="rating-filter" value="0" checked onchange="handleRatingFilter(this)" class="accent-[#FF2B2B] h-4 w-4">
+            <span>All Sneakers</span>
+          </label>
+          <label class="flex items-center gap-2.5 cursor-pointer">
+            <input type="radio" name="rating-filter" value="4.8" onchange="handleRatingFilter(this)" class="accent-[#FF2B2B] h-4 w-4">
+            <span class="flex items-center gap-1">4.8★ & up</span>
+          </label>
+          <label class="flex items-center gap-2.5 cursor-pointer">
+            <input type="radio" name="rating-filter" value="4.5" onchange="handleRatingFilter(this)" class="accent-[#FF2B2B] h-4 w-4">
+            <span class="flex items-center gap-1">4.5★ & up</span>
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Grid Area -->
+    <div class="flex-1">
+      <!-- Sort and Layout Controls -->
+      <div class="flex flex-wrap items-center justify-between border-b border-[#E5E5E5] pb-4 mb-8 gap-4 select-none">
+        <div class="text-sm text-[#767676] font-semibold">
+          <span id="results-count" class="text-[#111111] font-extrabold">12</span> of 12 results
+        </div>
+
+        <div class="flex items-center gap-4">
+          <!-- Mobile Filters Trigger Button -->
+          <button onclick="toggleMobileFilters(true)" class="lg:hidden flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider border border-[#E5E5E5] px-4 py-2 rounded-[4px] hover:border-black transition-colors">
+            <i data-lucide="sliders" class="w-4 h-4 text-[#FF2B2B]"></i> Filter
+          </button>
+
+          <!-- Sort Dropdown -->
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#767676] hidden sm:inline">Sort By</span>
+            <div class="relative">
+              <select id="sort-select" onchange="handleSort()" class="border border-[#E5E5E5] rounded-[4px] text-xs font-bold uppercase tracking-wider py-2 pl-3 pr-8 bg-white appearance-none focus:outline-none focus:border-black cursor-pointer">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price Low to High</option>
+                <option value="price-desc">Price High to Low</option>
+                <option value="rating-desc">Top Rated</option>
+                <option value="reviews-desc">Most Reviewed</option>
+              </select>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-black"></i>
+            </div>
+          </div>
+
+          <!-- Grid/List View Toggles -->
+          <div class="flex items-center border border-[#E5E5E5] rounded-[4px] p-0.5">
+            <button onclick="setView('grid')" id="view-grid-btn" class="p-1.5 rounded-[2px] bg-[#111111] text-white hover:text-white transition-colors cursor-pointer" title="Grid View">
+              <i data-lucide="grid" class="w-4 h-4"></i>
+            </button>
+            <button onclick="setView('list')" id="view-list-btn" class="p-1.5 rounded-[2px] text-[#767676] hover:text-black hover:bg-[#F5F5F5] transition-colors cursor-pointer" title="List View">
+              <i data-lucide="list" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Filter Pills Strip -->
+      <div id="active-pills-container" class="flex flex-wrap gap-2 mb-6 hidden">
+        <!-- Filled dynamically -->
+      </div>
+
+      <!-- Products Layout Container -->
+      <div id="catalog-products-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 transition-all duration-300">
+        <!-- Programmatically filled -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="no-results" class="hidden flex-col items-center justify-center text-center py-20 border border-[#E5E5E5] rounded-[4px]">
+        <i data-lucide="slash" class="w-16 h-16 text-[#FF2B2B] mb-4"></i>
+        <h3 class="font-bold text-2xl uppercase tracking-tight mb-2 text-[#111111]">No sneakers match your filters</h3>
+        <p class="text-[#767676] text-sm max-w-sm mb-6">Try adjusting your brand, category, colors, sizing, or prices to discover what's waiting.</p>
+        <button onclick="clearAllFilters()" class="bg-[#111111] hover:bg-[#FF2B2B] text-white font-bold text-xs tracking-widest uppercase px-6 py-3.5 rounded-[4px] transition-colors duration-300">
+          Clear Filters
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Mobile Filters Sheet Drawer Overlay -->
+  <div id="mobile-filters-drawer" class="fixed inset-0 z-100 bg-black/60 hidden transition-opacity duration-300 opacity-0">
+    <div class="absolute bottom-0 inset-x-0 bg-white max-h-[85vh] rounded-t-xl flex flex-col translate-y-full transition-transform duration-300 overflow-hidden">
+      <!-- Header -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-[#E5E5E5]">
+        <span class="font-extrabold text-lg uppercase tracking-wide flex items-center gap-1.5"><i data-lucide="sliders" class="w-4.5 h-4.5 text-[#FF2B2B]"></i> Filter Sheet</span>
+        <div class="flex items-center gap-4">
+          <button onclick="clearAllFilters()" class="text-xs font-bold text-[#FF2B2B] uppercase">Clear All</button>
+          <button onclick="toggleMobileFilters(false)" class="text-black"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+      </div>
+
+      <!-- Scrollable content -->
+      <div class="p-6 overflow-y-auto flex-1 flex flex-col gap-6">
+        <!-- Search -->
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-widest mb-2">Search</h4>
+          <input type="text" id="mobile-filter-search" placeholder="Type name..." class="w-full border border-[#E5E5E5] rounded-[4px] py-2.5 px-3 text-sm focus:outline-none focus:border-black font-medium">
+        </div>
+
+        <!-- Price -->
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-widest mb-2">Price Range</h4>
+          <span id="mobile-price-range-label" class="text-sm font-bold text-[#FF2B2B] block mb-2">$0 — $250</span>
+          <div class="range-slider-container">
+            <div class="slider-track" id="slider-track-mobile"></div>
+            <input type="range" id="mobile-price-min" min="0" max="250" value="0" oninput="slideMobilePriceMin()">
+            <input type="range" id="mobile-price-max" min="0" max="250" value="250" oninput="slideMobilePriceMax()">
+          </div>
+        </div>
+
+        <!-- Brands checkboxes -->
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-widest mb-3">Brands</h4>
+          <div class="flex flex-wrap gap-2" id="mobile-brand-container">
+            <!-- Programmatically injected -->
+          </div>
+        </div>
+
+        <!-- Category checkboxes -->
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-widest mb-3">Categories</h4>
+          <div class="flex flex-wrap gap-2" id="mobile-category-container">
+            <!-- Programmatically injected -->
+          </div>
+        </div>
+
+        <!-- Sizes wrap -->
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-widest mb-3">Sizes</h4>
+          <div class="grid grid-cols-5 gap-1.5" id="mobile-size-container">
+            <!-- Programmatically injected -->
+          </div>
+        </div>
+
+        <!-- Colors wrap -->
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-widest mb-3">Colors</h4>
+          <div class="flex flex-wrap gap-2" id="mobile-color-container">
+            <!-- Programmatically injected -->
+          </div>
+        </div>
+
+        <!-- Rating radio -->
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-widest mb-3">Rating</h4>
+          <div class="flex gap-4 text-sm font-bold text-[#111111]" id="mobile-rating-container">
+            <!-- Programmatically injected -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Apply Button sticky bottom -->
+      <div class="p-4 border-t border-[#E5E5E5] bg-[#F5F5F5]">
+        <button onclick="toggleMobileFilters(false)" class="w-full bg-[#FF2B2B] hover:bg-black text-white font-bold text-sm uppercase tracking-wider py-4 rounded-[4px] transition-colors duration-300">
+          Apply Filters
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-[#111111] text-white pt-20 pb-8 px-6 md:px-16 lg:px-24 border-t border-[#E5E5E5]/10 mt-20">
+    <div class="max-w-7xl mx-auto">
+      <!-- Top Row -->
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between pb-12 border-b border-[#E5E5E5]/20 gap-8">
+        <a href="index.html" class="font-condensed-italic text-5xl tracking-[-1.5px] text-white hover:text-[#FF2B2B] transition-colors">
+          SNEAKHUB
+        </a>
+        <div class="w-full md:w-auto">
+          <p class="text-xs uppercase tracking-widest font-bold mb-3">STAY UNCOMPROMISED</p>
+          <div class="flex">
+            <input type="email" placeholder="Your Email" id="footer-newsletter-email" class="bg-black border border-[#E5E5E5]/20 px-4 py-2.5 text-sm focus:outline-none focus:border-white w-full sm:w-64 text-white">
+            <button onclick="handleFooterNewsletter()" class="bg-[#FF2B2B] text-white px-5 py-2.5 font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-black transition-colors">Join</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle Columns -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 py-12 border-b border-[#E5E5E5]/20 text-sm">
+        <div>
+          <h4 class="font-bold uppercase tracking-wider text-xs mb-4 text-[#FF2B2B]">SHOP</h4>
+          <ul class="flex flex-col gap-2 text-white/70">
+            <li><a href="catalog.html?badge=New" class="hover:text-white transition-colors">New Arrivals</a></li>
+            <li><a href="catalog.html?badge=Sale" class="hover:text-white transition-colors">Sale Store</a></li>
+            <li><a href="catalog.html?category=Running" class="hover:text-white transition-colors">Running Lineup</a></li>
+            <li><a href="catalog.html?category=Basketball" class="hover:text-white transition-colors">Basketball Retro</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold uppercase tracking-wider text-xs mb-4 text-[#FF2B2B]">HELP</h4>
+          <ul class="flex flex-col gap-2 text-white/70">
+            <li><a href="#" class="hover:text-white transition-colors">Order Status</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Shipping & Delivery</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Returns & Refunds</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Contact Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold uppercase tracking-wider text-xs mb-4 text-[#FF2B2B]">COMPANY</h4>
+          <ul class="flex flex-col gap-2 text-white/70">
+            <li><a href="about.html" class="hover:text-white transition-colors">About SNEAKHUB</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Sustainability</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Retail Locations</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold uppercase tracking-wider text-xs mb-4 text-[#FF2B2B]">SOCIAL</h4>
+          <ul class="flex flex-col gap-2 text-white/70">
+            <li><a href="#" class="hover:text-white transition-colors">Instagram</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">X / Twitter</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">TikTok</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">YouTube Channel</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="flex flex-col md:flex-row items-center justify-between pt-8 text-xs text-white/50 gap-4">
+        <p>© 2026 SNEAKHUB. Powered by Empire Sneaks. All Rights Reserved.</p>
+        <div class="flex gap-4 font-bold tracking-widest text-[10px] text-white/70">
+          <span class="bg-black border border-[#E5E5E5]/20 px-2 py-1 rounded">VISA</span>
+          <span class="bg-black border border-[#E5E5E5]/20 px-2 py-1 rounded">MASTERCARD</span>
+          <span class="bg-black border border-[#E5E5E5]/20 px-2 py-1 rounded">PAYPAL</span>
+          <span class="bg-black border border-[#E5E5E5]/20 px-2 py-1 rounded">APPLE PAY</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top -->
+  <button id="scroll-to-top" aria-label="Scroll to top">
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  </button>
+
+  <script src="data.js"></script>
+  <script src="cart.js"></script>
+  <script>
+    // State Management for Explorer
+    const state = {
+      search: "",
+      selectedBrands: [],
+      selectedCategories: [],
+      priceMin: 0,
+      priceMax: 250,
+      selectedSizes: [],
+      selectedColors: [],
+      minRating: 0,
+      sortBy: "featured",
+      view: "grid",
+      wishlistOnly: false,
+      badgeOnly: ""
+    };
+
+    // Constant Filter Metadata derived from Products
+    const brandsList = [...new Set(products.map(p => p.brand))].sort();
+    const categoriesList = [...new Set(products.map(p => p.category))].sort();
+    const sizesList = [36, 37, 38, 39, 40, 41, 42, 43, 44, 45];
+    const colorsMap = {
+      "Black": "#111111",
+      "White": "#FFFFFF",
+      "Red": "#FF2B2B",
+      "Gray": "#A3A3A3",
+      "Navy": "#1E3A8A",
+      "Green": "#15803D",
+      "Orange": "#F97316",
+      "Blue": "#3B82F6",
+      "Olive": "#556B2F"
+    };
+
+    // Mobile Menu overlay
+    const menuToggle = document.getElementById('mobile-menu-toggle');
+    const menuClose = document.getElementById('mobile-menu-close');
+    const menuOverlay = document.getElementById('mobile-menu-overlay');
+
+    menuToggle?.addEventListener('click', () => menuOverlay.classList.remove('translate-x-full'));
+    menuClose?.addEventListener('click', () => menuOverlay.classList.add('translate-x-full'));
+
+    function handleFooterNewsletter() {
+      const input = document.getElementById('footer-newsletter-email');
+      if (input.value.trim()) {
+        input.value = "";
+        showToast("✓ Subscribed successfully! SNEAKHUB10 applied.");
+      }
+    }
+
+    // Populate Filters DOM
+    function renderFilters() {
+      // 1. Brands
+      const brandContainer = document.getElementById('brand-filters-container');
+      const mobileBrandContainer = document.getElementById('mobile-brand-container');
+      const makeBrandItem = (brand, idPrefix) => `
+        <label class="flex items-center gap-2.5 text-sm font-semibold text-[#111111] cursor-pointer hover:text-[#FF2B2B] transition-colors select-none">
+          <input type="checkbox" value="${brand}" onchange="toggleBrand('${brand}')" id="${idPrefix}-${brand.replace(/\s+/g, '')}" class="accent-[#FF2B2B] h-4.5 w-4.5 border-[#E5E5E5] rounded-[4px]">
+          <span>${brand}</span>
+        </label>
+      `;
+      brandContainer.innerHTML = brandsList.map(b => makeBrandItem(b, 'brand')).join('');
+      mobileBrandContainer.innerHTML = brandsList.map(b => `
+        <button onclick="toggleBrand('${b}')" id="mob-brand-${b.replace(/\s+/g, '')}" class="border border-[#E5E5E5] px-3.5 py-1.5 rounded-[4px] text-xs font-bold uppercase transition-all tracking-wider">
+          ${b}
+        </button>
+      `).join('');
+
+      // 2. Categories
+      const categoryContainer = document.getElementById('category-filters-container');
+      const mobileCategoryContainer = document.getElementById('mobile-category-container');
+      const makeCategoryItem = (cat, idPrefix) => `
+        <label class="flex items-center gap-2.5 text-sm font-semibold text-[#111111] cursor-pointer hover:text-[#FF2B2B] transition-colors select-none">
+          <input type="checkbox" value="${cat}" onchange="toggleCategory('${cat}')" id="${idPrefix}-${cat.replace(/\s+/g, '')}" class="accent-[#FF2B2B] h-4.5 w-4.5 border-[#E5E5E5] rounded-[4px]">
+          <span>${cat}</span>
+        </label>
+      `;
+      categoryContainer.innerHTML = categoriesList.map(c => makeCategoryItem(c, 'cat')).join('');
+      mobileCategoryContainer.innerHTML = categoriesList.map(c => `
+        <button onclick="toggleCategory('${c}')" id="mob-cat-${c.replace(/\s+/g, '')}" class="border border-[#E5E5E5] px-3.5 py-1.5 rounded-[4px] text-xs font-bold uppercase transition-all tracking-wider">
+          ${c}
+        </button>
+      `).join('');
+
+      // 3. Sizes
+      const sizeContainer = document.getElementById('size-filters-container');
+      const mobileSizeContainer = document.getElementById('mobile-size-container');
+      const sizeButtonHtml = (size, idPrefix) => `
+        <button id="${idPrefix}-${size}" onclick="toggleSize(${size})" class="border border-[#E5E5E5] rounded-[4px] py-2 text-xs font-bold hover:border-black transition-all">
+          ${size}
+        </button>
+      `;
+      sizeContainer.innerHTML = sizesList.map(s => sizeButtonHtml(s, 'size')).join('');
+      mobileSizeContainer.innerHTML = sizesList.map(s => sizeButtonHtml(s, 'mob-size')).join('');
+
+      // 4. Colors
+      const colorContainer = document.getElementById('color-filters-container');
+      const mobileColorContainer = document.getElementById('mobile-color-container');
+      const colorDotHtml = (name, hex, idPrefix) => {
+        const borderStyle = name === 'White' ? 'border border-[#E5E5E5]' : '';
+        return `
+          <button id="${idPrefix}-${name}" onclick="toggleColor('${name}')" title="${name}" class="w-7 h-7 rounded-full cursor-pointer relative flex items-center justify-center transition-all ${borderStyle}" style="background-color: ${hex}">
+            <span class="hidden text-white font-black text-xs">✓</span>
+          </button>
+        `;
+      };
+      colorContainer.innerHTML = Object.entries(colorsMap).map(([k, v]) => colorDotHtml(k, v, 'color')).join('');
+      mobileColorContainer.innerHTML = Object.entries(colorsMap).map(([k, v]) => colorDotHtml(k, v, 'mob-color')).join('');
+
+      // 5. Mobile Ratings Radio
+      const mobileRatingContainer = document.getElementById('mobile-rating-container');
+      mobileRatingContainer.innerHTML = `
+        <button onclick="setMobileRating(0)" id="mob-rate-0" class="border border-black bg-black text-white px-3 py-1.5 rounded text-xs font-bold uppercase">All</button>
+        <button onclick="setMobileRating(4.8)" id="mob-rate-48" class="border border-[#E5E5E5] px-3 py-1.5 rounded text-xs font-bold uppercase">4.8★+</button>
+        <button onclick="setMobileRating(4.5)" id="mob-rate-45" class="border border-[#E5E5E5] px-3 py-1.5 rounded text-xs font-bold uppercase">4.5★+</button>
+      `;
+    }
+
+    // Toggle logic functions
+    function toggleBrand(b) {
+      const idx = state.selectedBrands.indexOf(b);
+      if (idx > -1) state.selectedBrands.splice(idx, 1);
+      else state.selectedBrands.push(b);
+      
+      syncFilterInputs();
+      applyFiltersAndRender();
+    }
+
+    function toggleCategory(c) {
+      const idx = state.selectedCategories.indexOf(c);
+      if (idx > -1) state.selectedCategories.splice(idx, 1);
+      else state.selectedCategories.push(c);
+
+      syncFilterInputs();
+      applyFiltersAndRender();
+    }
+
+    function toggleSize(s) {
+      const idx = state.selectedSizes.indexOf(s);
+      if (idx > -1) state.selectedSizes.splice(idx, 1);
+      else state.selectedSizes.push(s);
+
+      syncFilterInputs();
+      applyFiltersAndRender();
+    }
+
+    function toggleColor(c) {
+      const idx = state.selectedColors.indexOf(c);
+      if (idx > -1) state.selectedColors.splice(idx, 1);
+      else state.selectedColors.push(c);
+
+      syncFilterInputs();
+      applyFiltersAndRender();
+    }
+
+    function handleRatingFilter(el) {
+      state.minRating = Number(el.value);
+      applyFiltersAndRender();
+    }
+
+    function setMobileRating(val) {
+      state.minRating = Number(val);
+      // update mobile buttons
+      ['mob-rate-0', 'mob-rate-48', 'mob-rate-45'].forEach(id => {
+        document.getElementById(id).className = "border border-[#E5E5E5] px-3 py-1.5 rounded text-xs font-bold uppercase";
+      });
+      if (val === 0) document.getElementById('mob-rate-0').className = "border border-black bg-black text-white px-3 py-1.5 rounded text-xs font-bold uppercase";
+      if (val === 4.8) document.getElementById('mob-rate-48').className = "border border-black bg-black text-white px-3 py-1.5 rounded text-xs font-bold uppercase";
+      if (val === 4.5) document.getElementById('mob-rate-45').className = "border border-black bg-black text-white px-3 py-1.5 rounded text-xs font-bold uppercase";
+      applyFiltersAndRender();
+    }
+
+    // Price dual range slider synchronization
+    function slidePriceMin() {
+      const min = document.getElementById('price-min');
+      const max = document.getElementById('price-max');
+      if (parseInt(min.value) > parseInt(max.value) - 10) {
+        min.value = parseInt(max.value) - 10;
+      }
+      state.priceMin = parseInt(min.value);
+      document.getElementById('price-range-label').textContent = `$${state.priceMin} — $${state.priceMax}`;
+      
+      // Update mobile slider sync
+      document.getElementById('mobile-price-min').value = state.priceMin;
+      document.getElementById('mobile-price-range-label').textContent = `$${state.priceMin} — $${state.priceMax}`;
+
+      drawTrack('desktop');
+      drawTrack('mobile');
+      applyFiltersAndRender();
+    }
+
+    function slidePriceMax() {
+      const min = document.getElementById('price-min');
+      const max = document.getElementById('price-max');
+      if (parseInt(max.value) < parseInt(min.value) + 10) {
+        max.value = parseInt(min.value) + 10;
+      }
+      state.priceMax = parseInt(max.value);
+      document.getElementById('price-range-label').textContent = `$${state.priceMin} — $${state.priceMax}`;
+
+      // Update mobile slider sync
+      document.getElementById('mobile-price-max').value = state.priceMax;
+      document.getElementById('mobile-price-range-label').textContent = `$${state.priceMin} — $${state.priceMax}`;
+
+      drawTrack('desktop');
+      drawTrack('mobile');
+      applyFiltersAndRender();
+    }
+
+    // Mobile slide price
+    function slideMobilePriceMin() {
+      const min = document.getElementById('mobile-price-min');
+      const max = document.getElementById('mobile-price-max');
+      if (parseInt(min.value) > parseInt(max.value) - 10) {
+        min.value = parseInt(max.value) - 10;
+      }
+      state.priceMin = parseInt(min.value);
+      document.getElementById('mobile-price-range-label').textContent = `$${state.priceMin} — $${state.priceMax}`;
+      
+      // Sync desktop
+      document.getElementById('price-min').value = state.priceMin;
+      document.getElementById('price-range-label').textContent = `$${state.priceMin} — $${state.priceMax}`;
+
+      drawTrack('desktop');
+      drawTrack('mobile');
+      applyFiltersAndRender();
+    }
+
+    function slideMobilePriceMax() {
+      const min = document.getElementById('mobile-price-min');
+      const max = document.getElementById('mobile-price-max');
+      if (parseInt(max.value) < parseInt(min.value) + 10) {
+        max.value = parseInt(min.value) + 10;
+      }
+      state.priceMax = parseInt(max.value);
+      document.getElementById('mobile-price-range-label').textContent = `$${state.priceMin} — $${state.priceMax}`;
+      
+      // Sync desktop
+      document.getElementById('price-max').value = state.priceMax;
+      document.getElementById('price-range-label').textContent = `$${state.priceMin} — $${state.priceMax}`;
+
+      drawTrack('desktop');
+      drawTrack('mobile');
+      applyFiltersAndRender();
+    }
+
+    function drawTrack(type) {
+      const minVal = type === 'desktop' ? state.priceMin : state.priceMin;
+      const maxVal = type === 'desktop' ? state.priceMax : state.priceMax;
+      const track = document.getElementById(type === 'desktop' ? 'slider-track-desktop' : 'slider-track-mobile');
+      
+      const percent1 = (minVal / 250) * 100;
+      const percent2 = (maxVal / 250) * 100;
+      if (track) {
+        track.style.background = `linear-gradient(to right, #E5E5E5 ${percent1}%, #FF2B2B ${percent1}%, #FF2B2B ${percent2}%, #E5E5E5 ${percent2}%)`;
+      }
+    }
+
+    // Sync state visual variables back to DOM
+    function syncFilterInputs() {
+      // 1. Brand inputs
+      brandsList.forEach(b => {
+        const desktopInput = document.getElementById(`brand-${b.replace(/\s+/g, '')}`);
+        if (desktopInput) desktopInput.checked = state.selectedBrands.includes(b);
+
+        // Mobile button styles
+        const mobBtn = document.getElementById(`mob-brand-${b.replace(/\s+/g, '')}`);
+        if (mobBtn) {
+          if (state.selectedBrands.includes(b)) {
+            mobBtn.className = "border border-black bg-black text-white px-3.5 py-1.5 rounded-[4px] text-xs font-bold uppercase tracking-wider";
+          } else {
+            mobBtn.className = "border border-[#E5E5E5] px-3.5 py-1.5 rounded-[4px] text-xs font-bold uppercase transition-all tracking-wider";
+          }
+        }
+      });
+
+      // 2. Category inputs
+      categoriesList.forEach(c => {
+        const desktopInput = document.getElementById(`cat-${c.replace(/\s+/g, '')}`);
+        if (desktopInput) desktopInput.checked = state.selectedCategories.includes(c);
+
+        const mobBtn = document.getElementById(`mob-cat-${c.replace(/\s+/g, '')}`);
+        if (mobBtn) {
+          if (state.selectedCategories.includes(c)) {
+            mobBtn.className = "border border-black bg-black text-white px-3.5 py-1.5 rounded-[4px] text-xs font-bold uppercase tracking-wider";
+          } else {
+            mobBtn.className = "border border-[#E5E5E5] px-3.5 py-1.5 rounded-[4px] text-xs font-bold uppercase transition-all tracking-wider";
+          }
+        }
+      });
+
+      // 3. Sizes
+      sizesList.forEach(s => {
+        const dBtn = document.getElementById(`size-${s}`);
+        const mBtn = document.getElementById(`mob-size-${s}`);
+        const activeClass = "border border-black bg-black text-white rounded-[4px] py-2 text-xs font-bold transition-all";
+        const inactiveClass = "border border-[#E5E5E5] rounded-[4px] py-2 text-xs font-bold hover:border-black transition-all";
+        
+        if (dBtn) dBtn.className = state.selectedSizes.includes(s) ? activeClass : inactiveClass;
+        if (mBtn) mBtn.className = state.selectedSizes.includes(s) ? activeClass : inactiveClass;
+      });
+
+      // 4. Colors
+      Object.keys(colorsMap).forEach(name => {
+        const dDot = document.getElementById(`color-${name}`);
+        const mDot = document.getElementById(`mob-color-${name}`);
+        const checkClass = dDot?.name === 'White' ? "border-2 border-[#FF2B2B]" : "ring-2 ring-[#FF2B2B] ring-offset-2";
+        
+        if (dDot) {
+          const checkSpan = dDot.querySelector('span');
+          if (state.selectedColors.includes(name)) {
+            dDot.classList.add('ring-2', 'ring-[#FF2B2B]', 'ring-offset-2');
+            checkSpan?.classList.remove('hidden');
+          } else {
+            dDot.classList.remove('ring-2', 'ring-[#FF2B2B]', 'ring-offset-2');
+            checkSpan?.classList.add('hidden');
+          }
+        }
+        if (mDot) {
+          const checkSpan = mDot.querySelector('span');
+          if (state.selectedColors.includes(name)) {
+            mDot.classList.add('ring-2', 'ring-[#FF2B2B]', 'ring-offset-2');
+            checkSpan?.classList.remove('hidden');
+          } else {
+            mDot.classList.remove('ring-2', 'ring-[#FF2B2B]', 'ring-offset-2');
+            checkSpan?.classList.add('hidden');
+          }
+        }
+      });
+    }
+
+    // Toggle Mobile Drawer
+    function toggleMobileFilters(isOpen) {
+      const drawer = document.getElementById('mobile-filters-drawer');
+      const inner = drawer?.querySelector('.absolute');
+      if (isOpen) {
+        drawer?.classList.remove('hidden');
+        setTimeout(() => {
+          drawer?.classList.add('opacity-100');
+          inner?.classList.remove('translate-y-full');
+        }, 10);
+      } else {
+        drawer?.classList.remove('opacity-100');
+        inner?.classList.add('translate-y-full');
+        setTimeout(() => {
+          drawer?.classList.add('hidden');
+        }, 300);
+      }
+    }
+
+    // Clear All Filters Functionality
+    function clearAllFilters() {
+      state.search = "";
+      state.selectedBrands = [];
+      state.selectedCategories = [];
+      state.priceMin = 0;
+      state.priceMax = 250;
+      state.selectedSizes = [];
+      state.selectedColors = [];
+      state.minRating = 0;
+      state.badgeOnly = "";
+      state.wishlistOnly = false;
+
+      // Sync DOM inputs manually
+      const filterSearch = document.getElementById('filter-search');
+      if (filterSearch) filterSearch.value = "";
+      
+      const priceMin = document.getElementById('price-min');
+      const priceMax = document.getElementById('price-max');
+      if (priceMin) priceMin.value = 0;
+      if (priceMax) priceMax.value = 250;
+      document.getElementById('price-range-label').textContent = `$0 — $250`;
+
+      // Rating checked reset
+      const radioAll = document.querySelector('input[name="rating-filter"][value="0"]');
+      if (radioAll) radioAll.checked = true;
+
+      setMobileRating(0);
+      syncFilterInputs();
+      drawTrack('desktop');
+      drawTrack('mobile');
+      applyFiltersAndRender();
+    }
+
+    // Grid vs List view modifier
+    function setView(viewMode) {
+      state.view = viewMode;
+      const gridBtn = document.getElementById('view-grid-btn');
+      const listBtn = document.getElementById('view-list-btn');
+
+      if (viewMode === 'grid') {
+        gridBtn.className = "p-1.5 rounded-[2px] bg-[#111111] text-white hover:text-white transition-colors cursor-pointer";
+        listBtn.className = "p-1.5 rounded-[2px] text-[#767676] hover:text-black hover:bg-[#F5F5F5] transition-colors cursor-pointer";
+      } else {
+        listBtn.className = "p-1.5 rounded-[2px] bg-[#111111] text-white hover:text-white transition-colors cursor-pointer";
+        gridBtn.className = "p-1.5 rounded-[2px] text-[#767676] hover:text-black hover:bg-[#F5F5F5] transition-colors cursor-pointer";
+      }
+      applyFiltersAndRender();
+    }
+
+    // Sort control action
+    function handleSort() {
+      state.sortBy = document.getElementById('sort-select').value;
+      applyFiltersAndRender();
+    }
+
+    // Active pills rendering
+    function renderFilterPills() {
+      const pillsContainer = document.getElementById('active-pills-container');
+      const list = [];
+
+      if (state.search) list.push({ name: `"${state.search}"`, type: "search" });
+      state.selectedBrands.forEach(b => list.push({ name: b, type: "brand", value: b }));
+      state.selectedCategories.forEach(c => list.push({ name: c, type: "category", value: c }));
+      if (state.priceMin > 0 || state.priceMax < 250) {
+        list.push({ name: `$${state.priceMin}-$${state.priceMax}`, type: "price" });
+      }
+      state.selectedSizes.forEach(s => list.push({ name: `Size ${s}`, type: "size", value: s }));
+      state.selectedColors.forEach(col => list.push({ name: col, type: "color", value: col }));
+      if (state.minRating > 0) list.push({ name: `${state.minRating}★+`, type: "rating" });
+      if (state.wishlistOnly) list.push({ name: `Wishlisted`, type: "wishlist" });
+      if (state.badgeOnly) list.push({ name: `Badge: ${state.badgeOnly}`, type: "badge" });
+
+      if (list.length === 0) {
+        pillsContainer.classList.add('hidden');
+        return;
+      }
+
+      pillsContainer.classList.remove('hidden');
+      pillsContainer.innerHTML = list.map(pill => `
+        <span class="inline-flex items-center gap-1.5 bg-[#F5F5F5] border border-[#E5E5E5] px-2.5 py-1 text-xs font-bold uppercase rounded-[4px] text-[#111111]">
+          ${pill.name}
+          <button onclick="removePill('${pill.type}', '${pill.value || ''}')" class="text-[#FF2B2B] hover:text-black cursor-pointer font-black">×</button>
+        </span>
+      `).join('') + `
+        <button onclick="clearAllFilters()" class="text-xs font-black text-[#FF2B2B] hover:underline uppercase ml-2 select-none">Clear All</button>
+      `;
+    }
+
+    function removePill(type, value) {
+      if (type === "search") {
+        state.search = "";
+        document.getElementById('filter-search').value = "";
+      } else if (type === "brand") {
+        state.selectedBrands = state.selectedBrands.filter(b => b !== value);
+      } else if (type === "category") {
+        state.selectedCategories = state.selectedCategories.filter(c => c !== value);
+      } else if (type === "size") {
+        state.selectedSizes = state.selectedSizes.filter(s => s !== Number(value));
+      } else if (type === "color") {
+        state.selectedColors = state.selectedColors.filter(col => col !== value);
+      } else if (type === "rating") {
+        state.minRating = 0;
+        const r0 = document.querySelector('input[name="rating-filter"][value="0"]');
+        if (r0) r0.checked = true;
+      } else if (type === "price") {
+        state.priceMin = 0;
+        state.priceMax = 250;
+        document.getElementById('price-min').value = 0;
+        document.getElementById('price-max').value = 250;
+        document.getElementById('price-range-label').textContent = `$0 — $250`;
+        drawTrack('desktop');
+      } else if (type === "wishlist") {
+        state.wishlistOnly = false;
+      } else if (type === "badge") {
+        state.badgeOnly = "";
+      }
+
+      syncFilterInputs();
+      applyFiltersAndRender();
+    }
+
+    // Toggle Wishlist Status
+    function toggleWishlist(e, id) {
+      e.stopPropagation();
+      e.preventDefault();
+      
+      const btn = document.getElementById(`wish-btn-${id}`);
+      let wishlist = JSON.parse(localStorage.getItem('sneakhub_wishlist') || '[]');
+      const idx = wishlist.indexOf(Number(id));
+
+      if (idx > -1) {
+        wishlist.splice(idx, 1);
+        btn.innerHTML = `<i data-lucide="heart" class="w-4 h-4 text-[#111111]"></i>`;
+        showToast("Removed from wishlist.");
+      } else {
+        wishlist.push(Number(id));
+        btn.innerHTML = `<i data-lucide="heart" class="w-4 h-4 fill-current text-[#FF2B2B]"></i>`;
+        showToast("✓ Added to Wishlist!");
+      }
+
+      localStorage.setItem('sneakhub_wishlist', JSON.stringify(wishlist));
+      lucide.createIcons();
+      if (state.wishlistOnly) {
+        applyFiltersAndRender();
+      }
+    }
+
+    // Main Filtering and Sorting Logic
+    function applyFiltersAndRender() {
+      // 1. Get wishlist from local storage
+      const wishlist = JSON.parse(localStorage.getItem('sneakhub_wishlist') || '[]');
+
+      // 2. Filter Products
+      let filtered = products.filter(product => {
+        // Search query
+        if (state.search) {
+          const term = state.search.toLowerCase();
+          const matchesSearch = product.name.toLowerCase().includes(term) || 
+                                product.brand.toLowerCase().includes(term) ||
+                                product.category.toLowerCase().includes(term);
+          if (!matchesSearch) return false;
+        }
+
+        // Brand
+        if (state.selectedBrands.length > 0 && !state.selectedBrands.includes(product.brand)) {
+          return false;
+        }
+
+        // Category
+        if (state.selectedCategories.length > 0 && !state.selectedCategories.includes(product.category)) {
+          return false;
+        }
+
+        // Price
+        if (product.price < state.priceMin || product.price > state.priceMax) {
+          return false;
+        }
+
+        // Sizing
+        if (state.selectedSizes.length > 0) {
+          const sizeMatch = product.sizes.some(size => state.selectedSizes.includes(size));
+          if (!sizeMatch) return false;
+        }
+
+        // Colors
+        if (state.selectedColors.length > 0) {
+          const colorMatch = product.colors.some(col => state.selectedColors.includes(col));
+          if (!colorMatch) return false;
+        }
+
+        // Ratings
+        if (product.rating < state.minRating) {
+          return false;
+        }
+
+        // Wishlist only
+        if (state.wishlistOnly && !wishlist.includes(product.id)) {
+          return false;
+        }
+
+        // Badge only
+        if (state.badgeOnly && product.badge !== state.badgeOnly) {
+          return false;
+        }
+
+        return true;
+      });
+
+      // 3. Sort products
+      if (state.sortBy === "price-asc") {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (state.sortBy === "price-desc") {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (state.sortBy === "rating-desc") {
+        filtered.sort((a, b) => b.rating - a.rating);
+      } else if (state.sortBy === "reviews-desc") {
+        filtered.sort((a, b) => b.reviews - a.reviews);
+      }
+
+      // Update count & render list
+      document.getElementById('results-count').textContent = filtered.length;
+      renderProductsGrid(filtered, wishlist);
+      renderFilterPills();
+      updateURLParams();
+    }
+
+    // Render Product Cards (Grid/List View compatible)
+    function renderProductsGrid(list, wishlist) {
+      const container = document.getElementById('catalog-products-container');
+      const noResults = document.getElementById('no-results');
+
+      if (list.length === 0) {
+        container.innerHTML = "";
+        noResults.classList.remove('hidden');
+        return;
+      }
+      noResults.classList.add('hidden');
+
+      if (state.view === "grid") {
+        container.className = "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6";
+        container.innerHTML = list.map(product => {
+          const hasDiscount = product.oldPrice !== null;
+          const discountPct = hasDiscount ? Math.round((1 - (product.price / product.oldPrice)) * 100) : 0;
+          const isWishlisted = wishlist.includes(product.id);
+
+          let starsHtml = '';
+          const floorRating = Math.floor(product.rating);
+          for(let i=0; i<5; i++) {
+            starsHtml += `<i data-lucide="star" class="w-3.5 h-3.5 ${i < floorRating ? 'text-[#FF2B2B] fill-current' : 'text-[#E5E5E5]'}" style="margin-right: 1px;"></i>`;
+          }
+
+          const sizesHtml = product.sizes.map(size => `
+            <button onclick="selectQuickSize(event, ${product.id}, ${size})" class="text-[11px] font-bold border border-[#E5E5E5] hover:border-black hover:bg-black hover:text-white py-1.5 transition-colors duration-200">
+              ${size}
+            </button>
+          `).join('');
+
+          return `
+            <div id="card-${product.id}" class="product-card group relative h-[400px]" onclick="window.location.href='product.html?id=${product.id}'">
+              <!-- Image Area (65%) -->
+              <div class="product-card-image-container relative">
+                ${product.badge ? `
+                  <div class="absolute top-3 left-3 z-20 bg-[#FF2B2B] text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-[4px]">
+                    ${product.badge}
+                  </div>
+                ` : ''}
+                <button id="wish-btn-${product.id}" onclick="toggleWishlist(event, ${product.id})" class="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-white border border-[#E5E5E5] flex items-center justify-center hover:scale-105 active:scale-95 transition-all text-black hover:border-black">
+                  <i data-lucide="heart" class="w-4.5 h-4.5 ${isWishlisted ? 'fill-current text-[#FF2B2B]' : ''}"></i>
+                </button>
+                <img src="${product.image}" alt="${product.name}" class="product-card-image" referrerpolicy="no-referrer">
+                
+                <!-- Quick size container -->
+                <div class="quick-add-sizes">
+                  <p class="col-span-5 text-[9px] uppercase tracking-wider text-[#767676] text-center mb-1 font-semibold">Select Size</p>
+                  ${sizesHtml}
+                </div>
+              </div>
+
+              <!-- Content Area -->
+              <div class="p-4 flex flex-col flex-1 justify-between relative bg-white">
+                <div>
+                  <span class="text-[11px] text-[#FF2B2B] font-semibold tracking-wider uppercase mb-1 block">${product.brand}</span>
+                  <h3 class="product-card-name text-lg leading-tight">${product.name}</h3>
+                  <div class="flex items-center gap-1.5 mt-1.5">
+                    <div class="flex text-[#FF2B2B]">${starsHtml}</div>
+                    <span class="text-xs text-[#767676]">(${product.reviews})</span>
+                  </div>
+                </div>
+
+                <!-- Footer slide up button -->
+                <div class="flex items-end justify-between mt-3 overflow-hidden relative h-10">
+                  <div class="price-display transition-transform duration-300 group-hover:-translate-y-12">
+                    <div class="flex items-baseline gap-2">
+                      <span class="font-extrabold text-lg text-[#111111]">$${product.price}</span>
+                      ${hasDiscount ? `
+                        <span class="text-xs text-[#767676] line-through">$${product.oldPrice}</span>
+                        <span class="text-xs text-[#FF2B2B] font-bold">-${discountPct}%</span>
+                      ` : ''}
+                    </div>
+                  </div>
+
+                  <div class="absolute inset-x-0 bottom-0 h-10 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                    <button onclick="openQuickAdd(event, ${product.id})" class="w-full bg-[#111111] hover:bg-[#FF2B2B] text-white text-xs font-bold uppercase py-2.5 rounded-[4px] tracking-wider transition-colors duration-200 flex items-center justify-center gap-1.5">
+                      <i data-lucide="plus" class="w-4 h-4"></i> Add to Cart
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        // LIST VIEW: Horizontal card rows
+        container.className = "flex flex-col gap-4";
+        container.innerHTML = list.map(product => {
+          const hasDiscount = product.oldPrice !== null;
+          const discountPct = hasDiscount ? Math.round((1 - (product.price / product.oldPrice)) * 100) : 0;
+          const isWishlisted = wishlist.includes(product.id);
+
+          let starsHtml = '';
+          const floorRating = Math.floor(product.rating);
+          for(let i=0; i<5; i++) {
+            starsHtml += `<i data-lucide="star" class="w-3.5 h-3.5 ${i < floorRating ? 'text-[#FF2B2B] fill-current' : 'text-[#E5E5E5]'}" style="margin-right: 1px;"></i>`;
+          }
+
+          const sizesHtml = product.sizes.map(size => `
+            <button onclick="selectQuickSize(event, ${product.id}, ${size})" class="text-[11px] font-bold border border-[#E5E5E5] hover:border-black hover:bg-black hover:text-white px-2 py-1 transition-colors duration-200">
+              ${size}
+            </button>
+          `).join('');
+
+          return `
+            <div id="card-${product.id}" class="product-card group relative flex flex-col md:flex-row h-auto md:h-[200px]" onclick="window.location.href='product.html?id=${product.id}'">
+              <!-- Image (left) -->
+              <div class="w-full md:w-[240px] h-[180px] md:h-full bg-[#F5F5F5] relative shrink-0 flex items-center justify-center p-4">
+                ${product.badge ? `
+                  <div class="absolute top-3 left-3 z-20 bg-[#FF2B2B] text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-[4px]">
+                    ${product.badge}
+                  </div>
+                ` : ''}
+                <img src="${product.image}" alt="${product.name}" class="product-card-image max-h-[140px]" referrerpolicy="no-referrer">
+              </div>
+
+              <!-- Center Details & Bottom buttons -->
+              <div class="p-6 flex flex-col md:flex-row flex-1 justify-between gap-6 bg-white">
+                <div class="flex-1 flex flex-col justify-between">
+                  <div>
+                    <span class="text-[11px] text-[#FF2B2B] font-semibold tracking-wider uppercase mb-1 block">${product.brand}</span>
+                    <h3 class="product-card-name text-2xl leading-tight inline-block">${product.name}</h3>
+                    
+                    <div class="flex items-center gap-1.5 mt-2">
+                      <div class="flex text-[#FF2B2B]">${starsHtml}</div>
+                      <span class="text-xs text-[#767676]">(${product.reviews} reviews) - Category: <span class="font-bold text-black">${product.category}</span></span>
+                    </div>
+                  </div>
+
+                  <!-- Inline size selectors -->
+                  <div class="mt-4" onclick="event.stopPropagation()">
+                    <p class="text-[10px] uppercase font-bold text-[#767676] mb-1.5">Pick Size to Add:</p>
+                    <div class="flex flex-wrap gap-1">${sizesHtml}</div>
+                  </div>
+                </div>
+
+                <!-- Right Price and Actions -->
+                <div class="md:text-right flex flex-col justify-between items-start md:items-end min-w-[150px]" onclick="event.stopPropagation()">
+                  <div class="flex flex-col items-start md:items-end">
+                    <span class="font-black text-2xl text-[#111111]">$${product.price}</span>
+                    ${hasDiscount ? `
+                      <div class="flex gap-2 text-sm mt-0.5">
+                        <span class="text-[#767676] line-through">$${product.oldPrice}</span>
+                        <span class="text-[#FF2B2B] font-bold">-${discountPct}% OFF</span>
+                      </div>
+                    ` : ''}
+                  </div>
+
+                  <div class="flex gap-2 w-full mt-4 md:mt-0">
+                    <button id="wish-btn-${product.id}" onclick="toggleWishlist(event, ${product.id})" class="w-12 h-12 bg-white border border-[#E5E5E5] flex items-center justify-center hover:border-black transition-colors rounded-[4px]">
+                      <i data-lucide="heart" class="w-5 h-5 ${isWishlisted ? 'fill-current text-[#FF2B2B]' : ''}"></i>
+                    </button>
+                    <button onclick="openQuickAdd(event, ${product.id})" class="flex-1 bg-black hover:bg-[#FF2B2B] text-white text-xs font-bold uppercase py-3 px-4 rounded-[4px] tracking-wider transition-colors duration-200 flex items-center justify-center gap-1.5">
+                      <i data-lucide="plus" class="w-4 h-4"></i> Quick Add
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mobile absolute popover size drawer -->
+              <div class="quick-add-sizes md:hidden">
+                <p class="col-span-5 text-[9px] uppercase tracking-wider text-[#767676] text-center mb-1 font-semibold">Select Size</p>
+                ${product.sizes.map(size => `
+                  <button onclick="selectQuickSize(event, ${product.id}, ${size})" class="text-[11px] font-bold border border-[#E5E5E5] hover:border-black hover:bg-black hover:text-white py-1.5 transition-colors duration-200">
+                    ${size}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      lucide.createIcons();
+    }
+
+    // Quick Add Click Handlers
+    function openQuickAdd(e, id) {
+      e.stopPropagation();
+      e.preventDefault();
+      
+      const card = document.getElementById(`card-${id}`);
+      const quickAddPanel = card.querySelector('.quick-add-sizes');
+      
+      document.querySelectorAll('.quick-add-sizes').forEach(el => {
+        if (el !== quickAddPanel) el.classList.remove('active');
+      });
+
+      quickAddPanel.classList.toggle('active');
+    }
+
+    function selectQuickSize(e, id, size) {
+      e.stopPropagation();
+      e.preventDefault();
+      
+      const product = products.find(p => p.id === Number(id));
+      if (!product) return;
+
+      addToCart({
+        id: product.id,
+        name: product.name,
+        brand: product.brand,
+        image: product.image,
+        price: product.price,
+        size: Number(size),
+        color: product.colors[0], // first color default
+        quantity: 1
+      });
+
+      const card = document.getElementById(`card-${product.id}`);
+      const quickAddPanel = card.querySelector('.quick-add-sizes');
+      quickAddPanel.classList.remove('active');
+    }
+
+    // Initialize State from URL Parameters
+    function parseURLParams() {
+      const urlParams = new URLSearchParams(window.location.search);
+      
+      if (urlParams.has('search')) {
+        const query = urlParams.get('search');
+        state.search = query;
+        document.getElementById('filter-search').value = query;
+      }
+      if (urlParams.has('category')) {
+        state.selectedCategories = [urlParams.get('category')];
+      }
+      if (urlParams.has('brand')) {
+        state.selectedBrands = [urlParams.get('brand')];
+      }
+      if (urlParams.has('badge')) {
+        state.badgeOnly = urlParams.get('badge');
+      }
+      if (urlParams.has('wishlist')) {
+        state.wishlistOnly = true;
+      }
+
+      syncFilterInputs();
+    }
+
+    // Update URL Parameters on Search/Filter trigger
+    function updateURLParams() {
+      const urlParams = new URLSearchParams();
+      if (state.search) urlParams.set('search', state.search);
+      if (state.selectedCategories.length === 1) urlParams.set('category', state.selectedCategories[0]);
+      if (state.selectedBrands.length === 1) urlParams.set('brand', state.selectedBrands[0]);
+      if (state.badgeOnly) urlParams.set('badge', state.badgeOnly);
+      if (state.wishlistOnly) urlParams.set('wishlist', '1');
+      
+      const newUrl = window.location.pathname + (urlParams.toString() ? '?' + urlParams.toString() : '');
+      window.history.replaceState({ path: newUrl }, '', newUrl);
+    }
+
+    // Set up real time filters
+    document.addEventListener('DOMContentLoaded', () => {
+      renderFilters();
+      parseURLParams();
+      
+      // Wire up real-time search field
+      const desktopSearch = document.getElementById('filter-search');
+      desktopSearch.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        applyFiltersAndRender();
+      });
+
+      const mobileSearch = document.getElementById('mobile-filter-search');
+      mobileSearch.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        applyFiltersAndRender();
+      });
+
+      // Price slider default drawings
+      drawTrack('desktop');
+      drawTrack('mobile');
+
+      // First run
+      applyFiltersAndRender();
+    });
+  </script>
+</body>
+</html>

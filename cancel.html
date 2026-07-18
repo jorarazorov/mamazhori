@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SNEAKHUB — Secure Checkout Cancelled</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,900;1,900&family=Barlow+Condensed:ital,wght@1,900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-white text-black font-barlow selection:bg-[#FF2B2B] selection:text-white">
+
+  <!-- Nav Bar -->
+  <nav class="sticky top-0 bg-white border-b border-[#E5E5E5] h-16 z-50 px-4 md:px-8 flex items-center justify-between">
+    <!-- Left Logo -->
+    <a href="index.html" class="font-condensed-italic text-[28px] tracking-[-1px] text-[#111111] hover:text-[#FF2B2B] transition-colors">
+      SNEAKHUB
+    </a>
+
+    <!-- Center Message -->
+    <div class="hidden sm:flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#767676]">
+      <i data-lucide="shield-alert" class="w-4 h-4 text-[#FF2B2B]"></i> Secure session closed
+    </div>
+
+    <!-- Right link -->
+    <a href="cart.html" class="text-xs font-bold uppercase tracking-wider text-[#111111] hover:text-[#FF2B2B] transition-colors flex items-center gap-1">
+      <i data-lucide="shopping-cart" class="w-4 h-4"></i> Back to Cart
+    </a>
+  </nav>
+
+  <!-- Cancel Content Area -->
+  <main class="max-w-7xl mx-auto px-6 md:px-16 lg:px-24 py-24 select-none">
+    <section class="flex flex-col items-center justify-center text-center py-10 max-w-2xl mx-auto">
+      
+      <div class="w-16 h-16 mb-6 bg-red-50 border border-red-200 text-[#FF2B2B] rounded-full flex items-center justify-center">
+        <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+      </div>
+
+      <span class="text-[#FF2B2B] text-xs font-bold tracking-[3px] uppercase mb-2 block">TRANSACTION CANCELLED</span>
+      <h1 class="font-condensed-italic text-5xl md:text-6xl text-black uppercase leading-none mb-4">CHECKOUT WAS CANCELLED</h1>
+      
+      <p class="text-[#767676] text-sm max-w-md mb-10 leading-relaxed">No funds were charged. Your shopping cart remains saved, and you can resume checkout at any time.</p>
+
+      <div class="flex gap-4">
+        <a href="cart.html" class="bg-[#FF2B2B] hover:bg-[#111111] text-white font-bold text-xs tracking-widest uppercase px-10 py-4 rounded-[4px] transition-colors duration-300 shadow-md">
+          RETURN TO MY CART
+        </a>
+        <a href="catalog.html" class="border border-[#E5E5E5] hover:border-black text-[#111111] font-bold text-xs tracking-widest uppercase px-10 py-4 rounded-[4px] transition-colors duration-300">
+          BROWSE CATALOG
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

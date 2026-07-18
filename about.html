@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SNEAKHUB — About Us</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,900;1,900&family=Barlow+Condensed:ital,wght@1,900&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-white text-black font-barlow selection:bg-[#FF2B2B] selection:text-white">
+
+  <!-- Nav Bar -->
+  <nav class="sticky top-0 bg-white border-b border-[#E5E5E5] h-16 z-50 px-4 md:px-8 flex items-center justify-between">
+    <!-- Left Logo -->
+    <a href="index.html" class="font-condensed-italic text-[28px] tracking-[-1px] text-[#111111] hover:text-[#FF2B2B] transition-colors">
+      SNEAKHUB
+    </a>
+
+    <!-- Center Links (Desktop) -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="index.html" class="text-[13px] tracking-[1.5px] font-semibold text-[#111111] hover:text-[#FF2B2B] uppercase transition-colors">Home</a>
+      <a href="catalog.html" class="text-[13px] tracking-[1.5px] font-semibold text-[#111111] hover:text-[#FF2B2B] uppercase transition-colors">Catalog</a>
+      <a href="about.html" class="text-[13px] tracking-[1.5px] font-semibold text-[#FF2B2B] hover:text-[#FF2B2B] uppercase transition-colors border-b border-[#FF2B2B]">About Us</a>
+    </div>
+
+    <!-- Right Icons -->
+    <div class="flex items-center gap-4">
+      <div class="relative group hidden sm:block">
+        <input type="text" id="nav-search" placeholder="Search sneakers..." class="border border-[#E5E5E5] rounded-[4px] px-3 py-1 text-sm focus:outline-none focus:border-[#111111] pr-8 transition-all w-40 focus:w-56">
+        <button onclick="triggerSearch()" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#111111] hover:text-[#FF2B2B]">
+          <i data-lucide="search" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <a href="catalog.html?wishlist=1" class="text-[#111111] hover:text-[#FF2B2B] transition-colors relative" title="Wishlist">
+        <i data-lucide="heart" class="w-5 h-5"></i>
+      </a>
+      <a href="cart.html" class="text-[#111111] hover:text-[#FF2B2B] transition-colors relative" title="Cart">
+        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+        <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-[#FF2B2B] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center hidden">0</span>
+      </a>
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-toggle" class="md:hidden text-[#111111] hover:text-[#FF2B2B] focus:outline-none">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobile-menu-overlay" class="fixed inset-0 bg-white z-40 flex flex-col items-center justify-center translate-x-full transition-transform duration-300">
+    <button id="mobile-menu-close" class="absolute top-5 right-5 text-[#111111] hover:text-[#FF2B2B]">
+      <i data-lucide="x" class="w-8 h-8"></i>
+    </button>
+    <div class="flex flex-col items-center gap-8 text-2xl font-bold uppercase tracking-widest">
+      <a href="index.html" class="hover:text-[#FF2B2B] transition-colors">Home</a>
+      <a href="catalog.html" class="hover:text-[#FF2B2B] transition-colors">Catalog</a>
+      <a href="about.html" class="hover:text-[#FF2B2B] transition-colors">About Us</a>
+      <div class="relative mt-4">
+        <input type="text" id="mobile-search" placeholder="Search sneakers..." class="border border-[#E5E5E5] rounded-[4px] px-4 py-2 text-base focus:outline-none focus:border-[#111111] pr-10 w-64">
+        <button onclick="triggerMobileSearch()" class="absolute right-3 top-1/2 -translate-y-1/2 text-[#111111]">
+          <i data-lucide="search" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Breadcrumbs -->
+  <section class="border-b border-[#E5E5E5] bg-[#F5F5F5] py-4 px-6 md:px-16 lg:px-24">
+    <div class="max-w-7xl mx-auto flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#767676]">
+      <a href="index.html" class="hover:text-black">Home</a>
+      <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+      <span class="text-black">About Us</span>
+    </div>
+  </section>
+
+  <!-- About Content Container -->
+  <main class="max-w-7xl mx-auto px-6 md:px-16 lg:px-24 py-16">
+    
+    <!-- Hero / Intro Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-16 items-center mb-16 md:mb-24">
+      <div class="lg:col-span-7 text-center md:text-left">
+        <span class="text-[#FF2B2B] text-sm md:text-base font-bold tracking-[3px] uppercase mb-4 block">
+          ESTABLISHED 2002
+        </span>
+        <h1 class="font-condensed-italic text-5xl md:text-7xl lg:text-8xl text-[#111111] uppercase leading-none tracking-tight mb-6">
+          SNEAKHUB
+        </h1>
+        <p class="font-bold text-lg md:text-2xl uppercase tracking-wider text-[#767676] max-w-3xl leading-snug">
+          UNCOMPROMISING CURATION FOR THE TRUE COLLECTOR. THE FINAL DESTINATION FOR COVETED FOOTWEAR AND ICONIC STREETWEAR SILHOUETTES.
+        </p>
+        
+        <!-- Visual Accent Line -->
+        <div class="h-1.5 w-24 bg-[#FF2B2B] mt-8 rounded-[2px] mx-auto md:mx-0"></div>
+      </div>
+      
+      <!-- Top Right Editorial Image -->
+      <div class="lg:col-span-5 h-[300px] md:h-[400px] w-full">
+        <div class="border border-[#E5E5E5] rounded-[4px] overflow-hidden shadow-sm h-full w-full">
+          <img src="https://i.ebayimg.com/images/g/Q9AAAOSwY6FmGSgj/s-l1600.webp" alt="SNEAKHUB London Editorial" class="w-full h-full object-cover" referrerpolicy="no-referrer">
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch mb-20 md:mb-28">
+      <!-- Left Column: Tall Vertical Image -->
+      <div class="lg:col-span-5 h-[400px] lg:h-auto min-h-[350px] w-full">
+        <div class="border border-[#E5E5E5] rounded-[4px] overflow-hidden shadow-sm h-full w-full">
+          <img src="https://i.ibb.co/4Bjb1L8/sneakhub-wall-variant1.png" alt="SNEAKHUB Iconic Jordan Sneaker" class="w-full h-full object-cover" referrerpolicy="no-referrer">
+        </div>
+      </div>
+      
+      <!-- Right Column: Our Story Content -->
+      <div class="lg:col-span-7 flex flex-col justify-center">
+        <h2 class="font-condensed-italic text-3xl md:text-5xl text-[#111111] uppercase tracking-tight mb-2">
+          OUR STORY
+        </h2>
+        <p class="text-[#FF2B2B] text-xs font-bold uppercase tracking-widest mb-6">
+          FROM LONDON STREETS TO A GLOBAL PLATFORM
+        </p>
+        <div class="flex flex-col gap-6 text-sm md:text-base text-[#111111] leading-relaxed">
+          <p>
+            In the early 2000s, SneakHub began as a modest, independent sneaker boutique tucked away in the vibrant streets of London. Founded by a tight-knit collective of sneaker enthusiasts, our initial mission was simple: to source and deliver rare, highly coveted, and iconic silhouettes that were otherwise impossible for local collectors to find. What started as a passion project fueled by late-night release queues and a deep respect for subculture quickly gained traction among London’s most dedicated collectors.
+          </p>
+          <p>
+            Over the last two decades, SneakHub has evolved from a single physical storefront into a globally recognized premier destination. While our footprint has expanded, our core principles remain completely uncompromised. We offer a meticulously curated catalog of authentic, high-caliber sneakers from industry giants like Nike, Adidas, and Puma, alongside exclusive independent releases. Every drop is selected with intention, ensuring our community has access to both historic retros and contemporary designs.
+          </p>
+          <p>
+            Today, we stand as a trusted pillar in the streetwear space, celebrated for our highly anticipated drops and honest, transparent customer service. We believe that sneakers are more than just footwear—they are cultural markers of design, self-expression, and community. Whether you are hunting down a rare archive pair or securing your next daily rotation, SneakHub is built by enthusiasts, for enthusiasts.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact and Map Grid -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-stretch mb-8">
+      
+      <!-- Contact Cards Layout -->
+      <div class="flex flex-col justify-between gap-6">
+        <div>
+          <h2 class="font-condensed-italic text-3xl md:text-5xl text-[#111111] uppercase tracking-tight mb-2">
+            GET IN TOUCH
+          </h2>
+          <p class="text-[#FF2B2B] text-xs font-bold uppercase tracking-widest mb-8">
+            VISIT OUR LONDON FLAGSHIP STORE OR REACH OUT ONLINE
+          </p>
+        </div>
+
+        <!-- Address and Contact info Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Card 1: Flagship Store -->
+          <div class="border border-[#E5E5E5] p-6 rounded-[4px] shadow-sm flex flex-col gap-3 hover:border-[#FF2B2B] transition-colors duration-300">
+            <div class="flex items-center gap-2 text-[#FF2B2B]">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+              <h3 class="font-bold uppercase tracking-wider text-sm">Flagship Store</h3>
+            </div>
+            <p class="text-xs text-[#767676] leading-relaxed">
+              SneakHub London<br>
+              14 Broadwick St, Soho<br>
+              London, W1F 0DL<br>
+              United Kingdom
+            </p>
+          </div>
+
+          <!-- Card 2: Contact Details -->
+          <div class="border border-[#E5E5E5] p-6 rounded-[4px] shadow-sm flex flex-col gap-3 hover:border-[#FF2B2B] transition-colors duration-300">
+            <div class="flex items-center gap-2 text-[#FF2B2B]">
+              <i data-lucide="phone-call" class="w-5 h-5"></i>
+              <h3 class="font-bold uppercase tracking-wider text-sm">Direct Contact</h3>
+            </div>
+            <p class="text-xs text-[#767676] leading-relaxed">
+              <strong>Phone:</strong> +44 20 7123 4567<br>
+              <strong>Email:</strong> info@sneakhub.com<br>
+              <strong>Media:</strong> press@sneakhub.com
+            </p>
+          </div>
+
+          <!-- Card 3: Opening Hours -->
+          <div class="border border-[#E5E5E5] p-6 rounded-[4px] shadow-sm flex flex-col gap-3 hover:border-[#FF2B2B] transition-colors duration-300 md:col-span-2">
+            <div class="flex items-center gap-2 text-[#FF2B2B]">
+              <i data-lucide="clock" class="w-5 h-5"></i>
+              <h3 class="font-bold uppercase tracking-wider text-sm">Opening Hours</h3>
+            </div>
+            <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-[#767676]">
+              <span>Monday — Friday</span>
+              <span class="text-right font-semibold text-[#111111]">10:00 AM — 8:00 PM</span>
+              <span>Saturday</span>
+              <span class="text-right font-semibold text-[#111111]">10:00 AM — 7:00 PM</span>
+              <span>Sunday</span>
+              <span class="text-right font-semibold text-[#111111]">11:00 AM — 6:00 PM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map Embed Container -->
+      <div class="flex flex-col justify-between gap-4">
+        <h3 class="font-bold uppercase tracking-wider text-xs text-[#767676]">Location Map</h3>
+        <!-- Map container with site card design (subtle shadow, rounded border) -->
+        <div class="border border-[#E5E5E5] rounded-[4px] overflow-hidden shadow-sm h-[320px] lg:h-full min-h-[300px] w-full relative">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2482.9038234830113!2d-0.1389814!3d51.513158!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487604d49f692015%3A0x8673a557b6f7f6f1!2sBroadwick%20St%2C%20London!5e0!3m2!1sen!2suk!4v1700000000000!5m2!1sen!2suk" 
+            class="absolute inset-0 w-full h-full border-0" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#111111] text-white pt-20 pb-8 px-6 md:px-16 lg:px-24">
+    <div class="max-w-7xl mx-auto">
+      <!-- Top Row -->
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between pb-12 border-b border-[#E5E5E5]/20 gap-8">
+        <a href="index.html" class="font-condensed-italic text-5xl tracking-[-1.5px] text-white hover:text-[#FF2B2B] transition-colors">
+          SNEAKHUB
+        </a>
+        <div class="w-full md:w-auto">
+          <p class="text-xs uppercase tracking-widest font-bold mb-3">STAY UNCOMPROMISED</p>
+          <div class="flex">
+            <input type="email" placeholder="Your Email" id="footer-newsletter-email" class="bg-black border border-[#E5E5E5]/20 px-4 py-2.5 text-sm focus:outline-none focus:border-white w-full sm:w-64 text-white">
+            <button onclick="handleFooterNewsletter()" class="bg-[#FF2B2B] text-white px-5 py-2.5 font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-black transition-colors">Join</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle Columns -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 py-12 border-b border-[#E5E5E5]/20 text-sm">
+        <!-- Col 1 -->
+        <div>
+          <h4 class="font-bold uppercase tracking-wider text-xs mb-4 text-[#FF2B2B]">SHOP</h4>
+          <ul class="flex flex-col gap-2 text-white/70">
+            <li><a href="catalog.html?badge=New" class="hover:text-white transition-colors">New Arrivals</a></li>
+            <li><a href="catalog.html?badge=Sale" class="hover:text-white transition-colors">Sale Store</a></li>
+            <li><a href="catalog.html?category=Running" class="hover:text-white transition-colors">Running Lineup</a></li>
+            <li><a href="catalog.html?category=Basketball" class="hover:text-white transition-colors">Basketball Retro</a></li>
+          </ul>
+        </div>
+        <!-- Col 2 -->
+        <div>
+          <h4 class="font-bold uppercase tracking-wider text-xs mb-4 text-[#FF2B2B]">HELP</h4>
+          <ul class="flex flex-col gap-2 text-white/70">
+            <li><a href="#" class="hover:text-white transition-colors">Order Status</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Shipping & Delivery</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Returns & Refunds</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Contact Support</a></li>
+          </ul>
+        </div>
+        <!-- Col 3 -->
+        <div>
+          <h4 class="font-bold uppercase tracking-wider text-xs mb-4 text-[#FF2B2B]">COMPANY</h4>
+          <ul class="flex flex-col gap-2 text-white/70">
+            <li><a href="about.html" class="hover:text-white transition-colors">About SNEAKHUB</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Sustainability</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Retail Locations</a></li>
+          </ul>
+        </div>
+        <!-- Col 4 -->
+        <div>
+          <h4 class="font-bold uppercase tracking-wider text-xs mb-4 text-[#FF2B2B]">SOCIAL</h4>
+          <ul class="flex flex-col gap-2 text-white/70">
+            <li><a href="#" class="hover:text-white transition-colors">Instagram</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">X / Twitter</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">TikTok</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">YouTube Channel</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="flex flex-col md:flex-row items-center justify-between pt-8 text-xs text-white/50 gap-4">
+        <p>© 2026 SNEAKHUB. Powered by Empire Sneaks. All Rights Reserved.</p>
+        <div class="flex gap-4 font-bold tracking-widest text-[10px] text-white/70">
+          <span class="bg-black border border-[#E5E5E5]/20 px-2 py-1 rounded">VISA</span>
+          <span class="bg-black border border-[#E5E5E5]/20 px-2 py-1 rounded">MASTERCARD</span>
+          <span class="bg-black border border-[#E5E5E5]/20 px-2 py-1 rounded">AMEX</span>
+          <span class="bg-black border border-[#E5E5E5]/20 px-2 py-1 rounded">APPLE PAY</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <button id="scroll-to-top" aria-label="Scroll to top">
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  </button>
+
+  <!-- Load Scripts -->
+  <script src="data.js"></script>
+  <script src="cart.js"></script>
+  <script>
+    // Mobile Menu Toggling
+    const menuToggle = document.getElementById('mobile-menu-toggle');
+    const menuClose = document.getElementById('mobile-menu-close');
+    const menuOverlay = document.getElementById('mobile-menu-overlay');
+
+    menuToggle.addEventListener('click', () => {
+      menuOverlay.classList.remove('translate-x-full');
+    });
+
+    menuClose.addEventListener('click', () => {
+      menuOverlay.classList.add('translate-x-full');
+    });
+
+    // Custom search triggers
+    function triggerSearch() {
+      const q = document.getElementById('nav-search').value;
+      if (q.trim()) {
+        window.location.href = `catalog.html?search=${encodeURIComponent(q.trim())}`;
+      }
+    }
+    document.getElementById('nav-search').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') triggerSearch();
+    });
+
+    function triggerMobileSearch() {
+      const q = document.getElementById('mobile-search').value;
+      if (q.trim()) {
+        window.location.href = `catalog.html?search=${encodeURIComponent(q.trim())}`;
+      }
+    }
+    document.getElementById('mobile-search').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') triggerMobileSearch();
+    });
+
+    function handleFooterNewsletter() {
+      const input = document.getElementById('footer-newsletter-email');
+      if (input.value.trim()) {
+        input.value = "";
+        showToast("✓ Subscribed successfully! SNEAKHUB10 applied.");
+      }
+    }
+
+    // Initialize icons on DOMContentLoaded
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

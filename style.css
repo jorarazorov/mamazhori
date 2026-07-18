@@ -1,0 +1,331 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,900;1,900&family=Barlow+Condensed:ital,wght@1,900&display=swap');
+
+:root {
+  --red: #FF2B2B;
+  --black: #111111;
+  --white: #FFFFFF;
+  --gray-light: #F5F5F5;
+  --gray-mid: #E5E5E5;
+  --gray-text: #767676;
+  --font: 'Barlow', sans-serif;
+  --radius: 4px;
+  --transition: 0.25s ease;
+}
+
+body {
+  font-family: var(--font);
+  background-color: var(--white);
+  color: var(--black);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Custom Barlow font settings */
+.font-barlow {
+  font-family: var(--font);
+}
+
+.font-condensed-italic {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-style: italic;
+}
+
+/* Scroll to top button */
+#scroll-to-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  background-color: var(--red);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+  z-index: 99;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+#scroll-to-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+#scroll-to-top:hover {
+  background-color: var(--black);
+  transform: translateY(-2px);
+}
+
+/* Infinite Brand Marquee */
+.marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.marquee-content {
+  display: inline-flex;
+  animation: marquee 30s linear infinite;
+  padding: 20px 0;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Brand tag item */
+.marquee-item {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--black);
+  display: flex;
+  align-items: center;
+  text-transform: uppercase;
+}
+
+/* Card interactions */
+.product-card {
+  background-color: var(--white);
+  border: 1px solid var(--gray-mid);
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card-image-container {
+  height: 240px;
+  background-color: var(--gray-light);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.product-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition);
+}
+
+.product-card:hover .product-card-image {
+  transform: scale(1.05);
+}
+
+.product-card-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--black);
+  position: relative;
+  display: inline-block;
+  transition: color var(--transition);
+}
+
+.product-card:hover .product-card-name {
+  color: var(--red);
+}
+
+.product-card-name::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background-color: var(--red);
+  transition: width var(--transition);
+}
+
+.product-card:hover .product-card-name::after {
+  width: 100%;
+}
+
+/* Slide up add-to-cart button */
+.product-card-btn-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  transform: translateY(100%);
+  transition: transform var(--transition);
+  z-index: 10;
+}
+
+.product-card:hover .product-card-btn-container {
+  transform: translateY(0);
+}
+
+/* Overlap & Bleeding effects for editorial layout */
+.hero-headline-overlap {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-sneaker-bleeding {
+  transform: rotate(-3deg) scale(1.1);
+  transform-origin: center;
+  filter: drop-shadow(0 20px 30px rgba(0,0,0,0.12));
+  transition: transform 0.5s ease;
+  z-index: 1;
+}
+
+.hero-sneaker-bleeding:hover {
+  transform: rotate(-1deg) scale(1.15);
+}
+
+/* Custom Slider CSS */
+.range-slider-container {
+  position: relative;
+  height: 30px;
+}
+
+.range-slider-container input[type="range"] {
+  position: absolute;
+  width: 100%;
+  pointer-events: none;
+  appearance: none;
+  height: 6px;
+  background: none;
+  outline: none;
+}
+
+.range-slider-container input[type="range"]::-webkit-slider-thumb {
+  pointer-events: auto;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--red);
+  cursor: pointer;
+  border: 2px solid var(--white);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.range-slider-container input[type="range"]::-moz-range-thumb {
+  pointer-events: auto;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--red);
+  cursor: pointer;
+  border: 2px solid var(--white);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.slider-track {
+  position: absolute;
+  width: 100%;
+  height: 4px;
+  background-color: var(--gray-mid);
+  top: 6px;
+  z-index: 1;
+}
+
+/* Quick add size selector popover style */
+.quick-add-sizes {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  border-top: 1px solid var(--gray-mid);
+  padding: 8px;
+  transform: translateY(100%);
+  transition: transform var(--transition);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  z-index: 15;
+}
+
+.product-card:hover .quick-add-sizes.active {
+  transform: translateY(0);
+}
+
+/* CSS Draw Animations */
+@keyframes drawCheck {
+  0% { stroke-dashoffset: 100; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.checkmark-circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  stroke-width: 2;
+  stroke-miterlimit: 10;
+  stroke: var(--red);
+  fill: none;
+  animation: drawCheck 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.checkmark-check {
+  transform-origin: 50% 50%;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: drawCheck 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.6s forwards;
+}
+
+/* Floating labels */
+.floating-label-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.floating-label-group input,
+.floating-label-group select {
+  border: 1px solid var(--gray-mid);
+  border-radius: var(--radius);
+  padding: 16px 12px 6px 12px;
+  width: 100%;
+  font-size: 15px;
+  background-color: var(--white);
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.floating-label-group input:focus,
+.floating-label-group select:focus {
+  border-color: var(--black);
+}
+
+.floating-label-group label {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: var(--gray-text);
+  pointer-events: none;
+  transition: all var(--transition);
+}
+
+.floating-label-group input:focus ~ label,
+.floating-label-group input:not(:placeholder-shown) ~ label,
+.floating-label-group select:focus ~ label,
+.floating-label-group select:not([value=""]) ~ label {
+  top: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--red);
+  transform: none;
+}

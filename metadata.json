@@ -1,0 +1,6 @@
+{
+  "name": "Empire Sneaks",
+  "description": "A premium, fully functional e-commerce website for a high-end sneaker store with modern athletic branding.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

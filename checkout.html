@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SNEAKHUB — Secure Checkout</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,900;1,900&family=Barlow+Condensed:ital,wght@1,900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-white text-black font-barlow selection:bg-[#FF2B2B] selection:text-white">
+
+  <!-- Nav Bar -->
+  <nav class="sticky top-0 bg-white border-b border-[#E5E5E5] h-16 z-50 px-4 md:px-8 flex items-center justify-between">
+    <!-- Left Logo -->
+    <a href="index.html" class="font-condensed-italic text-[28px] tracking-[-1px] text-[#111111] hover:text-[#FF2B2B] transition-colors">
+      SNEAKHUB
+    </a>
+
+    <!-- Center Message -->
+    <div class="hidden sm:flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#767676]">
+      <i data-lucide="shield-check" class="w-4 h-4 text-[#FF2B2B]"></i> Secure checkout checkout SSL encrypted
+    </div>
+
+    <!-- Right link -->
+    <a href="cart.html" class="text-xs font-bold uppercase tracking-wider text-[#111111] hover:text-[#FF2B2B] transition-colors flex items-center gap-1">
+      <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Cart
+    </a>
+  </nav>
+
+  <!-- Checkout Progress Tracker -->
+  <section class="border-b border-[#E5E5E5] bg-[#F5F5F5] py-6 px-6">
+    <div class="max-w-3xl mx-auto flex items-center justify-between text-xs font-bold uppercase tracking-wider relative">
+      
+      <!-- Cart Step -->
+      <div class="flex flex-col items-center gap-1.5 z-10">
+        <span id="circle-step-1" class="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center text-[10px] border border-black">
+          ✓
+        </span>
+        <span class="text-black font-semibold">Cart</span>
+      </div>
+
+      <div class="h-0.5 bg-[#E5E5E5] flex-1 mx-4 -mt-5" id="line-step-1"></div>
+
+      <!-- Shipping Step -->
+      <div class="flex flex-col items-center gap-1.5 z-10">
+        <span id="circle-step-2" class="w-7 h-7 rounded-full bg-[#FF2B2B] text-white flex items-center justify-center text-[11px] font-bold">
+          2
+        </span>
+        <span id="label-step-2" class="text-[#FF2B2B] font-extrabold">Shipping</span>
+      </div>
+
+      <div class="h-0.5 bg-[#E5E5E5] flex-1 mx-4 -mt-5" id="line-step-2"></div>
+
+      <!-- Payment Step -->
+      <div class="flex flex-col items-center gap-1.5 z-10">
+        <span id="circle-step-3" class="w-7 h-7 rounded-full bg-[#E5E5E5] text-[#767676] flex items-center justify-center text-[11px] font-bold">
+          3
+        </span>
+        <span id="label-step-3" class="text-[#767676]">Payment</span>
+      </div>
+
+      <div class="h-0.5 bg-[#E5E5E5] flex-1 mx-4 -mt-5" id="line-step-3"></div>
+
+      <!-- Confirmation Step -->
+      <div class="flex flex-col items-center gap-1.5 z-10">
+        <span id="circle-step-4" class="w-7 h-7 rounded-full bg-[#E5E5E5] text-[#767676] flex items-center justify-center text-[11px] font-bold">
+          4
+        </span>
+        <span id="label-step-4" class="text-[#767676]">Confirm</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Checkout Layout Panel -->
+  <main class="max-w-7xl mx-auto px-6 md:px-16 lg:px-24 py-12 select-none">
+    
+    <!-- Outer row wrapper for two column active workflows -->
+    <div id="checkout-active-cols" class="flex flex-col lg:flex-row gap-12 items-start">
+      
+      <!-- Left Forms Multi-Step Area -->
+      <div class="w-full lg:w-[60%] flex flex-col gap-10">
+        
+        <!-- STEP 1: SHIPPING INFORMATION -->
+        <section id="step-shipping-form" class="flex flex-col">
+          <h2 class="font-condensed-italic text-3xl text-[#111111] uppercase tracking-tight mb-8">Shipping Information</h2>
+          
+          <form id="shipping-details-form" onsubmit="submitShipping(event)" class="flex flex-col gap-4">
+            <!-- Names Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="floating-label-group">
+                <input type="text" id="ship-fname" placeholder=" " required>
+                <label for="ship-fname">First Name</label>
+                <p class="text-[11px] text-[#FF2B2B] font-bold mt-1 hidden" id="err-ship-fname">First name is required</p>
+              </div>
+              <div class="floating-label-group">
+                <input type="text" id="ship-lname" placeholder=" " required>
+                <label for="ship-lname">Last Name</label>
+                <p class="text-[11px] text-[#FF2B2B] font-bold mt-1 hidden" id="err-ship-lname">Last name is required</p>
+              </div>
+            </div>
+
+            <!-- Email & Phone -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="floating-label-group">
+                <input type="email" id="ship-email" placeholder=" " required>
+                <label for="ship-email">Email Address</label>
+                <p class="text-[11px] text-[#FF2B2B] font-bold mt-1 hidden" id="err-ship-email">Valid email is required</p>
+              </div>
+              <div class="floating-label-group">
+                <input type="tel" id="ship-phone" placeholder=" " required minlength="10">
+                <label for="ship-phone">Phone Number (10+ digits)</label>
+                <p class="text-[11px] text-[#FF2B2B] font-bold mt-1 hidden" id="err-ship-phone">Enter a valid 10-digit phone</p>
+              </div>
+            </div>
+
+            <!-- Street Address -->
+            <div class="floating-label-group">
+              <input type="text" id="ship-address" placeholder=" " required>
+              <label for="ship-address">Street Address</label>
+              <p class="text-[11px] text-[#FF2B2B] font-bold mt-1 hidden" id="err-ship-address">Address is required</p>
+            </div>
+
+            <!-- City, ZIP, Country -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="floating-label-group">
+                <input type="text" id="ship-city" placeholder=" " required>
+                <label for="ship-city">City</label>
+                <p class="text-[11px] text-[#FF2B2B] font-bold mt-1 hidden" id="err-ship-city">City is required</p>
+              </div>
+              <div class="floating-label-group">
+                <input type="text" id="ship-zip" placeholder=" " required>
+                <label for="ship-zip">ZIP / Postal Code</label>
+                <p class="text-[11px] text-[#FF2B2B] font-bold mt-1 hidden" id="err-ship-zip">ZIP code is required</p>
+              </div>
+              <div class="floating-label-group">
+                <select id="ship-country" required value="US">
+                  <option value="US">United States</option>
+                  <option value="UK">United Kingdom</option>
+                  <option value="DE">Germany</option>
+                  <option value="CA">Canada</option>
+                  <option value="FR">France</option>
+                </select>
+                <label for="ship-country">Country</label>
+              </div>
+            </div>
+
+            <!-- SHIPPING METHOD -->
+            <div class="mt-4 mb-6">
+              <h3 class="font-bold text-xs uppercase tracking-widest mb-4">Select Shipping Method</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Standard Shipping card -->
+                <label class="border-2 border-black rounded-[4px] p-5 flex justify-between items-center cursor-pointer select-none" id="ship-method-card-std">
+                  <div class="flex items-center gap-3">
+                    <input type="radio" name="shipping-rate" value="standard" checked onchange="toggleShippingMethod('standard')" class="accent-[#FF2B2B] h-4.5 w-4.5">
+                    <div>
+                      <span class="font-bold text-sm block">Standard Delivery</span>
+                      <span class="text-xs text-[#767676]">5–7 business days</span>
+                    </div>
+                  </div>
+                  <span id="ship-std-price" class="font-bold text-sm">FREE</span>
+                </label>
+
+                <!-- Express Shipping card -->
+                <label class="border border-[#E5E5E5] hover:border-black rounded-[4px] p-5 flex justify-between items-center cursor-pointer select-none" id="ship-method-card-exp">
+                  <div class="flex items-center gap-3">
+                    <input type="radio" name="shipping-rate" value="express" onchange="toggleShippingMethod('express')" class="accent-[#FF2B2B] h-4.5 w-4.5">
+                    <div>
+                      <span class="font-bold text-sm block">Express Courier</span>
+                      <span class="text-xs text-[#767676]">2–3 business days</span>
+                    </div>
+                  </div>
+                  <span class="font-bold text-sm text-[#FF2B2B]">$14.99</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Submit CTA -->
+            <button type="submit" class="bg-[#FF2B2B] hover:bg-[#111111] text-white font-bold text-sm tracking-widest uppercase py-4.5 rounded-[4px] transition-colors duration-300 w-full shadow-md">
+              CONTINUE TO PAYMENT
+            </button>
+          </form>
+        </section>
+
+        <!-- STEP 2: PAYMENT METHOD (Initially Hidden) -->
+        <section id="step-payment-form" class="hidden flex flex-col">
+          <h2 class="font-condensed-italic text-3xl text-[#111111] uppercase tracking-tight mb-8">Payment Method</h2>
+          
+          <!-- Tab headers -->
+          <div class="flex border-b border-[#E5E5E5] mb-8 select-none">
+            <button onclick="setPaymentTab('card')" id="tab-pay-card" class="flex-1 py-4 text-xs font-bold uppercase tracking-wider text-center border-b-2 border-black text-black">
+              Credit Card
+            </button>
+            <button onclick="setPaymentTab('paypal')" id="tab-pay-paypal" class="flex-1 py-4 text-xs font-bold uppercase tracking-wider text-center border-b border-transparent text-[#767676] hover:text-black">
+              PayPal
+            </button>
+            <button onclick="setPaymentTab('apple')" id="tab-pay-apple" class="flex-1 py-4 text-xs font-bold uppercase tracking-wider text-center border-b border-transparent text-[#767676] hover:text-black">
+              Apple Pay
+            </button>
+          </div>
+
+          <!-- Credit Card Content -->
+          <div id="payment-tab-content-card">
+            <form id="card-payment-form" onsubmit="submitPayment(event)" class="flex flex-col gap-4">
+              <!-- Card Number with detection -->
+              <div class="floating-label-group">
+                <input type="text" id="pay-cardnumber" placeholder=" " required maxlength="19">
+                <label for="pay-cardnumber">Card Number</label>
+                <!-- Detected Card Icon -->
+                <span id="card-type-indicator" class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold uppercase tracking-widest text-[#767676] border border-[#E5E5E5] px-2 py-1 rounded bg-white">CARD</span>
+                <p class="text-[11px] text-[#FF2B2B] font-bold mt-1 hidden" id="err-pay-cardnumber">Invalid credit card details</p>
+              </div>
+
+              <!-- Cardholder Name -->
+              <div class="floating-label-group">
+                <input type="text" id="pay-name" placeholder=" " required>
+                <label for="pay-name">Cardholder Name</label>
+                <p class="text-[11px] text-[#FF2B2B] font-bold mt-1 hidden" id="err-pay-name">Cardholder name is required</p>
+              </div>
+
+              <!-- Expiry and CVV inline -->
+              <div class="grid grid-cols-2 gap-4">
+                <!-- Expiry MM/YY -->
+                <div class="floating-label-group">
+                  <input type="text" id="pay-expiry" placeholder="MM/YY" required maxlength="5">
+                  <label for="pay-expiry">Expiry Date (MM/YY)</label>
+                  <p class="text-[11px] text-[#FF2B2B] font-bold mt-1 hidden" id="err-pay-expiry">Invalid MM/YY date</p>
+                </div>
+                <!-- CVV masked with eye -->
+                <div class="floating-label-group">
+                  <input type="password" id="pay-cvv" placeholder=" " required maxlength="4">
+                  <label for="pay-cvv">CVV</label>
+                  <button type="button" onclick="toggleCVV()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#767676] hover:text-black">
+                    <i data-lucide="eye" id="cvv-eye-icon" class="w-4.5 h-4.5"></i>
+                  </button>
+                  <p class="text-[11px] text-[#FF2B2B] font-bold mt-1 hidden" id="err-pay-cvv">CVV must be 3 or 4 digits</p>
+                </div>
+              </div>
+
+              <!-- Back link & CTA -->
+              <div class="flex flex-col gap-3 mt-4">
+                <button type="submit" class="bg-[#FF2B2B] hover:bg-[#111111] text-white font-bold text-sm tracking-widest uppercase py-4.5 rounded-[4px] transition-colors duration-300 w-full shadow-md">
+                  PLACE ORDER
+                </button>
+                <button type="button" onclick="goBackToShipping()" class="text-xs text-center font-bold uppercase tracking-wider text-[#767676] hover:text-black py-2">
+                  ← Return to Shipping
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- PayPal Content (Demo) -->
+          <div id="payment-tab-content-paypal" class="hidden text-center py-10 border border-[#E5E5E5] rounded-[4px]">
+            <i data-lucide="wallet" class="w-12 h-12 text-[#FF2B2B] mx-auto mb-4"></i>
+            <h3 class="font-bold text-lg mb-2 uppercase">PayPal Express Checkout</h3>
+            <p class="text-[#767676] text-xs max-w-sm mx-auto mb-6">Authorize your purchase immediately via a secure PayPal routing popup window.</p>
+            <button onclick="triggerDemoPayment('PayPal')" class="bg-[#3B82F6] hover:bg-[#1D4ED8] text-white font-bold text-xs tracking-widest uppercase px-8 py-4 rounded-[4px] inline-flex items-center gap-2">
+              <i data-lucide="wallet" class="w-4 h-4"></i> Pay with PayPal
+            </button>
+          </div>
+
+          <!-- Apple Pay Content (Demo) -->
+          <div id="payment-tab-content-apple" class="hidden text-center py-10 border border-[#E5E5E5] rounded-[4px]">
+            <i data-lucide="smartphone" class="w-12 h-12 text-black mx-auto mb-4"></i>
+            <h3 class="font-bold text-lg mb-2 uppercase">Apple Pay Direct</h3>
+            <p class="text-[#767676] text-xs max-w-sm mx-auto mb-6">Authenticate using face recognition or biometrics directly inside the browser framework.</p>
+            <button onclick="triggerDemoPayment('Apple Pay')" class="bg-black text-white hover:bg-neutral-900 font-bold text-xs tracking-widest uppercase px-8 py-4 rounded-[4px] inline-flex items-center gap-2">
+              <i data-lucide="apple" class="w-4 h-4"></i> Apple Pay
+            </button>
+          </div>
+
+        </section>
+
+      </div>
+
+      <!-- Right Order Summary Mini Sidebar (40%) -->
+      <aside class="w-full lg:w-[40%] bg-[#F5F5F5] border border-[#E5E5E5] rounded-[4px] p-6 sticky top-24 self-start">
+        <h3 class="font-bold text-xs uppercase tracking-widest mb-4 text-[#767676] border-b border-[#E5E5E5] pb-3">Review Items</h3>
+        
+        <!-- Minimal Items Scroll Grid -->
+        <div id="mini-summary-items" class="flex flex-col gap-4 max-h-[220px] overflow-y-auto mb-6 pr-2">
+          <!-- Populated dynamically -->
+        </div>
+
+        <h3 class="font-bold text-xs uppercase tracking-widest mb-4 text-[#767676] border-b border-[#E5E5E5] pb-3">Cost Breakdown</h3>
+
+        <!-- Financial breakdown lists -->
+        <div class="flex flex-col gap-3.5 text-xs font-bold text-black uppercase tracking-wider mb-6">
+          <div class="flex justify-between">
+            <span class="text-[#767676]">Subtotal</span>
+            <span id="mini-subtotal">$0.00</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-[#767676]">Shipping</span>
+            <span id="mini-shipping">FREE</span>
+          </div>
+          <div class="flex justify-between hidden text-green-600" id="mini-discount-row">
+            <span>Discount (SNEAK20)</span>
+            <span id="mini-discount">-$0.00</span>
+          </div>
+          <div class="border-t border-[#E5E5E5] pt-4 flex justify-between items-end">
+            <span class="text-sm font-extrabold text-black">Total Paid</span>
+            <span id="mini-total" class="font-condensed-italic text-2xl text-black leading-none">$0.00</span>
+          </div>
+        </div>
+
+        <!-- Trust statements -->
+        <div class="text-[10px] text-[#767676] flex items-center gap-1.5 font-semibold">
+          <i data-lucide="lock" class="w-3.5 h-3.5 text-[#FF2B2B]"></i> SSL SECURED TRANSFERS. REAL-TIME FRAUD PROTECTION INITIATED.
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- STEP 3: ORDER CONFIRMED (Fullscreen Centered Panel) -->
+    <section id="step-confirmation-panel" class="hidden flex-col items-center justify-center text-center py-16 max-w-2xl mx-auto">
+      
+      <!-- CSS Draw SVG checkmark -->
+      <div class="w-24 h-24 mb-6">
+        <svg class="w-full h-full" viewBox="0 0 52 52">
+          <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+          <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+        </svg>
+      </div>
+
+      <span class="text-[#FF2B2B] text-xs font-bold tracking-[3px] uppercase mb-2 block">THANK YOU FOR YOUR PURCHASE</span>
+      <h1 class="font-condensed-italic text-5xl md:text-6xl text-black uppercase leading-none mb-4">ORDER CONFIRMED!</h1>
+      
+      <p class="text-base text-black font-semibold mb-2">Order Identification: <strong id="order-id" class="text-[#FF2B2B] font-extrabold">#SNK-592481</strong></p>
+      <p class="text-[#767676] text-sm max-w-sm mb-10 leading-relaxed">We have successfully validated your transactions. Your uncompromised athletic sneakers will arrive in <strong class="text-black" id="confirmed-eta-days">5–7 business days</strong>.</p>
+
+      <!-- Receipt items list -->
+      <div class="w-full border border-[#E5E5E5] rounded-[4px] p-6 text-left mb-10 bg-[#F5F5F5]">
+        <h4 class="font-bold text-xs uppercase tracking-widest border-b border-[#E5E5E5] pb-3.5 mb-4 text-[#111111]">Receipt Summary</h4>
+        <div id="receipt-items" class="flex flex-col gap-3 mb-4 text-xs font-semibold">
+          <!-- Populated dynamically -->
+        </div>
+        <div class="border-t border-[#E5E5E5] pt-4 flex justify-between items-baseline font-bold uppercase">
+          <span class="text-xs">Total Charged</span>
+          <span id="receipt-total" class="font-condensed-italic text-2xl text-black">$0.00</span>
+        </div>
+      </div>
+
+      <a href="index.html" class="bg-black hover:bg-[#FF2B2B] text-white font-bold text-xs tracking-widest uppercase px-12 py-4 rounded-[4px] transition-colors duration-300 shadow-md">
+        CONTINUE SHOPPING
+      </a>
+    </section>
+
+  </main>
+
+  <script src="data.js"></script>
+  <script src="cart.js"></script>
+  <script>
+    // Checkout controller variables
+    let checkoutShippingMethod = "standard";
+    let paymentMethodTab = "card";
+    
+    // Address data cache
+    const shipCache = {
+      fname: "",
+      lname: "",
+      email: "",
+      phone: "",
+      address: "",
+      city: "",
+      zip: "",
+      country: "US"
+    };
+
+    // Calculate subtotal and populate summary fields on checkout load
+    function renderCheckoutSummary() {
+      const cart = getCart();
+      
+      // If empty checkout accessed, redirect back to cart unless confirmed
+      const title = document.getElementById('circle-step-4');
+      const isConfirmed = title?.classList.contains('bg-black');
+      if (cart.length === 0 && !isConfirmed) {
+        window.location.href = "cart.html";
+        return;
+      }
+
+      // Populate Items scroll view
+      const itemsContainer = document.getElementById('mini-summary-items');
+      itemsContainer.innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between text-xs font-semibold gap-3 border-b border-[#E5E5E5] pb-3 last:border-0 last:pb-0">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 bg-white border border-[#E5E5E5] rounded p-1 shrink-0 flex items-center justify-center">
+              <img src="${item.image}" alt="${item.name}" class="max-h-full object-contain" referrerpolicy="no-referrer">
+            </div>
+            <div>
+              <span class="font-extrabold text-[#111111]">${item.brand} ${item.name}</span>
+              <p class="text-[10px] text-[#767676]">Sz ${item.size} / ${item.color} - Qty: ${item.quantity}</p>
+            </div>
+          </div>
+          <span class="font-bold text-black">$${(item.price * item.quantity).toFixed(2)}</span>
+        </div>
+      `).join('');
+
+      // Recalculate cost lines
+      const subtotal = getCartTotal();
+      
+      // Shipping threshold (Free over $100 if Standard)
+      let shippingPrice = 0;
+      if (checkoutShippingMethod === 'standard') {
+        shippingPrice = subtotal > 100 ? 0 : 9.99;
+      } else {
+        shippingPrice = 14.99;
+      }
+
+      // Sync Shipping rate cards texts
+      const stdPriceLabel = document.getElementById('ship-std-price');
+      if (stdPriceLabel) {
+        stdPriceLabel.textContent = subtotal > 100 ? "FREE" : "$9.99";
+      }
+
+      // Promo discount
+      let discount = 0;
+      const promoApplied = localStorage.getItem('sneakhub_promo_applied') === '1';
+      const discRow = document.getElementById('mini-discount-row');
+      
+      if (promoApplied) {
+        discount = applyPromo('SNEAK20', subtotal);
+        discRow?.classList.remove('hidden');
+        document.getElementById('mini-discount').textContent = `-$${discount.toFixed(2)}`;
+      } else {
+        discRow?.classList.add('hidden');
+      }
+
+      const total = subtotal + shippingPrice - discount;
+
+      document.getElementById('mini-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById('mini-shipping').textContent = shippingPrice === 0 ? "FREE" : `$${shippingPrice.toFixed(2)}`;
+      document.getElementById('mini-total').textContent = `$${total.toFixed(2)}`;
+    }
+
+    // Toggle Standard vs Express Delivery methods
+    function toggleShippingMethod(method) {
+      checkoutShippingMethod = method;
+      
+      const stdCard = document.getElementById('ship-method-card-std');
+      const expCard = document.getElementById('ship-method-card-exp');
+
+      if (method === 'standard') {
+        stdCard.className = "border-2 border-black rounded-[4px] p-5 flex justify-between items-center cursor-pointer select-none";
+        expCard.className = "border border-[#E5E5E5] hover:border-black rounded-[4px] p-5 flex justify-between items-center cursor-pointer select-none";
+      } else {
+        expCard.className = "border-2 border-black rounded-[4px] p-5 flex justify-between items-center cursor-pointer select-none";
+        stdCard.className = "border border-[#E5E5E5] hover:border-black rounded-[4px] p-5 flex justify-between items-center cursor-pointer select-none";
+      }
+
+      renderCheckoutSummary();
+    }
+
+    // Tab swapper inside step payment panel
+    function setPaymentTab(tabName) {
+      paymentMethodTab = tabName;
+      
+      ['card', 'paypal', 'apple'].forEach(t => {
+        const tabBtn = document.getElementById(`tab-pay-${t}`);
+        const content = document.getElementById(`payment-tab-content-${t}`);
+        
+        if (t === tabName) {
+          tabBtn.className = "flex-1 py-4 text-xs font-bold uppercase tracking-wider text-center border-b-2 border-black text-black";
+          content.classList.remove('hidden');
+        } else {
+          tabBtn.className = "flex-1 py-4 text-xs font-bold uppercase tracking-wider text-center border-b border-transparent text-[#767676] hover:text-black";
+          content.classList.add('hidden');
+        }
+      });
+    }
+
+    // Mask/unmask CVV characters
+    function toggleCVV() {
+      const cvvInput = document.getElementById('pay-cvv');
+      const icon = document.getElementById('cvv-eye-icon');
+      if (cvvInput.type === 'password') {
+        cvvInput.type = 'text';
+        icon.setAttribute('data-lucide', 'eye-off');
+      } else {
+        cvvInput.type = 'password';
+        icon.setAttribute('data-lucide', 'eye');
+      }
+      lucide.createIcons();
+    }
+
+    // STEP 1 Form Actions
+    function submitShipping(e) {
+      e.preventDefault();
+
+      // Simple validations
+      const email = document.getElementById('ship-email').value.trim();
+      const phone = document.getElementById('ship-phone').value.trim();
+      let isValid = true;
+
+      // Reset error messages
+      document.querySelectorAll('[id^="err-ship-"]').forEach(el => el.classList.add('hidden'));
+
+      if (!email.includes('@') || !email.includes('.')) {
+        document.getElementById('err-ship-email').classList.remove('hidden');
+        isValid = false;
+      }
+      if (phone.replace(/\D/g, '').length < 10) {
+        document.getElementById('err-ship-phone').classList.remove('hidden');
+        isValid = false;
+      }
+
+      if (!isValid) {
+        showToast("Please correct invalid shipping fields.");
+        return;
+      }
+
+      // Cache shipping values
+      shipCache.fname = document.getElementById('ship-fname').value;
+      shipCache.lname = document.getElementById('ship-lname').value;
+      shipCache.email = email;
+      shipCache.phone = phone;
+      shipCache.address = document.getElementById('ship-address').value;
+      shipCache.city = document.getElementById('ship-city').value;
+      shipCache.zip = document.getElementById('ship-zip').value;
+      shipCache.country = document.getElementById('ship-country').value;
+
+      // Transition visual steps
+      document.getElementById('step-shipping-form').classList.add('hidden');
+      document.getElementById('step-payment-form').classList.remove('hidden');
+
+      // Update tracker steps CSS
+      const c2 = document.getElementById('circle-step-2');
+      const l2 = document.getElementById('label-step-2');
+      c2.className = "w-7 h-7 rounded-full bg-black text-white flex items-center justify-center text-[10px] border border-black";
+      c2.textContent = "✓";
+      l2.className = "text-black font-semibold";
+
+      const line2 = document.getElementById('line-step-2');
+      line2.className = "h-0.5 bg-black flex-1 mx-4 -mt-5";
+
+      const c3 = document.getElementById('circle-step-3');
+      const l3 = document.getElementById('label-step-3');
+      c3.className = "w-7 h-7 rounded-full bg-[#FF2B2B] text-white flex items-center justify-center text-[11px] font-bold";
+      l3.className = "text-[#FF2B2B] font-extrabold";
+
+      showToast("Shipping validated. Moving to secure payment.");
+    }
+
+    function goBackToShipping() {
+      document.getElementById('step-payment-form').classList.add('hidden');
+      document.getElementById('step-shipping-form').classList.remove('hidden');
+
+      // Restore tracker status
+      const c2 = document.getElementById('circle-step-2');
+      const l2 = document.getElementById('label-step-2');
+      c2.className = "w-7 h-7 rounded-full bg-[#FF2B2B] text-white flex items-center justify-center text-[11px] font-bold";
+      c2.textContent = "2";
+      l2.className = "text-[#FF2B2B] font-extrabold";
+
+      const line2 = document.getElementById('line-step-2');
+      line2.className = "h-0.5 bg-[#E5E5E5] flex-1 mx-4 -mt-5";
+
+      const c3 = document.getElementById('circle-step-3');
+      const l3 = document.getElementById('label-step-3');
+      c3.className = "w-7 h-7 rounded-full bg-[#E5E5E5] text-[#767676] flex items-center justify-center text-[11px] font-bold";
+      l3.className = "text-[#767676]";
+    }
+
+    // STEP 2 Form Actions
+    function submitPayment(e) {
+      e.preventDefault();
+
+      const cardInput = document.getElementById('pay-cardnumber').value.replace(/\s+/g, '');
+      const expiry = document.getElementById('pay-expiry').value;
+      const cvv = document.getElementById('pay-cvv').value;
+      let isValid = true;
+
+      // Reset
+      document.querySelectorAll('[id^="err-pay-"]').forEach(el => el.classList.add('hidden'));
+
+      if (cardInput.length < 15 || isNaN(Number(cardInput))) {
+        document.getElementById('err-pay-cardnumber').classList.remove('hidden');
+        isValid = false;
+      }
+      if (!expiry.includes('/') || expiry.length < 5) {
+        document.getElementById('err-pay-expiry').classList.remove('hidden');
+        isValid = false;
+      }
+      if (cvv.length < 3 || isNaN(Number(cvv))) {
+        document.getElementById('err-pay-cvv').classList.remove('hidden');
+        isValid = false;
+      }
+
+      if (!isValid) {
+        showToast("Please enter valid credit card details.");
+        return;
+      }
+
+      executeOrderPlacement();
+    }
+
+    // Trigger Demo Pay (PayPal, Apple Pay)
+    function triggerDemoPayment(platformName) {
+      showToast(`Redirecting to ${platformName}...`);
+      setTimeout(() => {
+        executeOrderPlacement();
+      }, 1000);
+    }
+
+    // Final Action: complete transaction, clear cart, draw confirmation screen
+    function executeOrderPlacement() {
+      const cart = getCart();
+      const subtotal = getCartTotal();
+      const shipping = checkoutShippingMethod === 'standard' ? (subtotal > 100 ? 0 : 9.99) : 14.99;
+      const promoApplied = localStorage.getItem('sneakhub_promo_applied') === '1';
+      const discount = promoApplied ? applyPromo('SNEAK20', subtotal) : 0;
+      const totalPaid = subtotal + shipping - discount;
+
+      // Render Receipt table list on confirmation panel
+      const receiptContainer = document.getElementById('receipt-items');
+      receiptContainer.innerHTML = cart.map(item => `
+        <div class="flex justify-between border-b border-[#E5E5E5]/40 pb-2">
+          <div>
+            <span class="font-extrabold text-black uppercase">${item.brand} ${item.name}</span>
+            <p class="text-[10px] text-[#767676] uppercase">EU Size: ${item.size} / Qty: ${item.quantity}</p>
+          </div>
+          <span class="font-bold text-black">$${(item.price * item.quantity).toFixed(2)}</span>
+        </div>
+      `).join('');
+      document.getElementById('receipt-total').textContent = `$${totalPaid.toFixed(2)}`;
+
+      // Setup random Order ID and shipping ETA string
+      const randomOrderId = `#SNK-${Math.floor(100000 + Math.random() * 900000)}`;
+      document.getElementById('order-id').textContent = randomOrderId;
+
+      const etaDays = checkoutShippingMethod === 'standard' ? "5–7 business days" : "2–3 business days";
+      document.getElementById('confirmed-eta-days').textContent = etaDays;
+
+      // Toggle main container visibility
+      document.getElementById('checkout-active-cols').classList.add('hidden');
+      document.getElementById('step-confirmation-panel').classList.remove('hidden');
+      document.getElementById('step-confirmation-panel').classList.add('flex');
+
+      // Complete Steps Tracker CSS
+      const c3 = document.getElementById('circle-step-3');
+      const l3 = document.getElementById('label-step-3');
+      c3.className = "w-7 h-7 rounded-full bg-black text-white flex items-center justify-center text-[10px] border border-black";
+      c3.textContent = "✓";
+      l3.className = "text-black font-semibold";
+
+      const line3 = document.getElementById('line-step-3');
+      line3.className = "h-0.5 bg-black flex-1 mx-4 -mt-5";
+
+      const c4 = document.getElementById('circle-step-4');
+      const l4 = document.getElementById('label-step-4');
+      c4.className = "w-7 h-7 rounded-full bg-black text-white flex items-center justify-center text-[10px] border border-black";
+      c4.textContent = "✓";
+      l4.className = "text-[#FF2B2B] font-extrabold";
+
+      // CLEAR ACTIVE CART & COUPONS STATE
+      localStorage.removeItem('sneakhub_cart');
+      localStorage.removeItem('sneakhub_promo_applied');
+      updateNavBadge();
+
+      showToast("✓ Order Confirmed successfully!");
+    }
+
+    // Real-time card formatting listeners
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCheckoutSummary();
+
+      // Card inputs automatic formatting
+      const cardInput = document.getElementById('pay-cardnumber');
+      if (cardInput) {
+        cardInput.addEventListener('input', (e) => {
+          let value = e.target.value.replace(/\D/g, '');
+          // format credit card spaced by 4 chars
+          let formattedValue = value.match(/.{1,4}/g)?.join(' ') || '';
+          e.target.value = formattedValue;
+
+          // Detect type
+          const indicator = document.getElementById('card-type-indicator');
+          if (value.startsWith('4')) {
+            indicator.textContent = "VISA";
+            indicator.className = "absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold uppercase tracking-widest text-[#FF2B2B] border border-[#FF2B2B] px-2 py-1 rounded bg-white";
+          } else if (value.startsWith('5')) {
+            indicator.textContent = "MASTERCARD";
+            indicator.className = "absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold uppercase tracking-widest text-blue-600 border border-blue-600 px-2 py-1 rounded bg-white";
+          } else {
+            indicator.textContent = "CARD";
+            indicator.className = "absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold uppercase tracking-widest text-[#767676] border border-[#E5E5E5] px-2 py-1 rounded bg-white";
+          }
+        });
+      }
+
+      // Expiry inputs MM/YY slash formatting
+      const expiryInput = document.getElementById('pay-expiry');
+      if (expiryInput) {
+        expiryInput.addEventListener('input', (e) => {
+          let value = e.target.value.replace(/\D/g, '');
+          if (value.length > 2) {
+            value = value.substring(0,2) + '/' + value.substring(2,4);
+          }
+          e.target.value = value;
+        });
+      }
+    });
+  </script>
+</body>
+</html>
